@@ -1,0 +1,45 @@
+# Выкладка kitchenplus.kz на Vercel при каждом пуше в main.
+#
+# Почему не встроенная связка Vercel ↔ GitHub: 07.11.2026 репозиторий переехал
+# на GitHub-аккаунт KitchenPlus, а проект Vercel живёт на аккаунте stoler.d.v,
+# который входит в GitHub как stolerdv и не видит установки на другом личном
+# аккаунте. Поэтому выкладывает этот файл: собирает сайт так же, как Vercel
+# (vercel.json: node build.mjs → dist), и отправляет готовую сборку.
+#
+# Нужен секрет репозитория VERCEL_TOKEN (Vercel → Account Settings → Tokens,
+# scope «stolerdv's projects»). При переносе Vercel на аккаунт компании —
+# заменить токен и два id ниже или вернуть встроенную связку.
+name: Выкладка на Vercel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Две выкладки подряд не обгоняют друг друга: вторая ждёт первую.
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: team_9MRFAsByKzBOwRCuM8nmgw3q
+      VERCEL_PROJECT_ID: prj_ITmk6H3atWM3mzZgVubmoFNmSQQV
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Настройки проекта из Vercel
+        run: npx --yes vercel@66.5.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Сборка
+        run: npx --yes vercel@66.5.0 build --prod --token="$VERCEL_TOKEN"
+
+      - name: Выкладка
+        run: npx --yes vercel@66.5.0 deploy --prebuilt --prod --token="$VERCEL_TOKEN"

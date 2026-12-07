@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["G5Y7TPW43G.com.stolerdv.kitchenplus"],
+        "components": [
+          { "/": "/invite*", "comment": "Group and specialist invitations open in the app" }
+        ]
+      }
+    ]
+  }
+}

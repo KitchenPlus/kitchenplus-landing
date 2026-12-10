@@ -1,6 +1,9 @@
 /* KitchenPlus site copy. Three languages, RU is the master. Kazakh speaks to the reader as «сіз», Russian and English as «ты»/you. */
 window.KP_I18N = {
   "ru": {
+    "nav.menu": "Меню",
+    "footer.docs": "Документы",
+    "meta.ogAlt": "KitchenPlus: экран приложения и накрытый стол",
     "meta.title": "KitchenPlus. Твой главный помощник на кухне",
     "meta.desc": "Меню на любой срок, список покупок, который пишется сам, сканер чеков и учёт продуктов дома. Порции считаются на каждого. Русский, казахский, английский.",
     "skip": "Перейти к содержимому",
@@ -189,6 +192,9 @@ window.KP_I18N = {
     "s10.free.f6": "Чек по QR-коду"
   },
   "kk": {
+    "nav.menu": "Мәзір",
+    "footer.docs": "Құжаттар",
+    "meta.ogAlt": "KitchenPlus: қосымша экраны және дастарқан",
     "meta.title": "KitchenPlus. Ас үйдегі басты көмекшіңіз",
     "meta.desc": "Кез келген мерзімге мәзір, өзі жазылатын сатып алу тізімі, чек сканері және үйдегі өнімдер есебі. Үлестер әркімге есептеледі. Орыс, қазақ, ағылшын.",
     "skip": "Мазмұнға өту",
@@ -377,6 +383,9 @@ window.KP_I18N = {
     "s10.free.f6": "QR-код арқылы чек"
   },
   "en": {
+    "nav.menu": "Menu",
+    "footer.docs": "Documents",
+    "meta.ogAlt": "KitchenPlus: the app screen and a set table",
     "meta.title": "KitchenPlus. Your kitchen's best helper",
     "meta.desc": "A menu for any period, a shopping list that writes itself, a receipt scanner and a record of what is at home. Portions counted per person. Russian, Kazakh, English.",
     "skip": "Skip to content",

@@ -51,6 +51,9 @@ for (const [lang, cfg] of Object.entries(LANGS)) {
   h = h.replace(/<meta property="og:locale:alternate" content="[^"]*">\n?/g, '');
   h = h.replace('<meta property="og:site_name" content="KitchenPlus">', '<meta property="og:site_name" content="KitchenPlus">\n' + Object.entries(LANGS).filter(([l]) => l !== lang).map(([, c]) => `<meta property="og:locale:alternate" content="${c.locale}">`).join('\n'));
   if (lang !== 'ru') h = h.replace('<meta name="viewport"', `<meta name="kp-lang" content="${lang}">\n<meta name="viewport"`);
+  // link preview card in the page language
+  h = h.replace(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${attr(t('meta.ogAlt'))}$2`);
+  h = h.replaceAll('https://kitchenplus.kz/assets/og-ru.jpg', `https://kitchenplus.kz/assets/og-${lang}.jpg`);
   // legal links in the page language
   h = h.replace(/\/legal\/(privacy-policy|terms-of-service)-ru\.html/g, (m, n) => `/legal/${n}${LEGAL_SUFFIX[lang]}.html`);
   // app screenshots per language

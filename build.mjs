@@ -51,6 +51,8 @@ for (const [lang, cfg] of Object.entries(LANGS)) {
   h = h.replace(/<meta property="og:locale:alternate" content="[^"]*">\n?/g, '');
   h = h.replace('<meta property="og:site_name" content="KitchenPlus">', '<meta property="og:site_name" content="KitchenPlus">\n' + Object.entries(LANGS).filter(([l]) => l !== lang).map(([, c]) => `<meta property="og:locale:alternate" content="${c.locale}">`).join('\n'));
   if (lang !== 'ru') h = h.replace('<meta name="viewport"', `<meta name="kp-lang" content="${lang}">\n<meta name="viewport"`);
+  // split headings (the script splits them into words later; without JS and for search they must already be in the page language)
+  h = h.replace(/(<(\w+)\b[^>]*\sdata-split="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, _txt, close) => t(key) ? open + esc(t(key)) + close : m);
   // link preview card in the page language
   h = h.replace(/(<meta property="og:image:alt" content=")[^"]*(")/, `$1${attr(t('meta.ogAlt'))}$2`);
   h = h.replaceAll('https://kitchenplus.kz/assets/og-ru.jpg', `https://kitchenplus.kz/assets/og-${lang}.jpg`);
@@ -63,7 +65,7 @@ for (const [lang, cfg] of Object.entries(LANGS)) {
   // structured data
   const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [1, 2, 3, 4, 5, 6].map(i => ({ '@type': 'Question', name: t(`s11.q${i}`), acceptedAnswer: { '@type': 'Answer', text: t(`s11.a${i}`) } })) };
   h = h.replace(/<script type="application\/ld\+json" id="ld-faq">\{\}<\/script>/, `<script type="application/ld+json" id="ld-faq">${JSON.stringify(faq)}</script>`);
-  h = h.replace(/(<script type="application\/ld\+json">\n)(\{"@context":"https:\/\/schema.org","@type":"MobileApplication".*?)(\n<\/script>)/s, (m, a, json, b) => { const o = JSON.parse(json); o.description = t('meta.desc'); o.url = url; return a + JSON.stringify(o) + b; });
+  h = h.replace(/(<script type="application\/ld\+json">\n)(\{"@context":"https:\/\/schema.org","@type":"MobileApplication".*?)(\n<\/script>)/s, (m, a, json, b) => { const o = JSON.parse(json); o.description = t('meta.desc'); o.url = url; o.image = `${ORIGIN}/assets/og-${lang}.jpg`; o.downloadUrl = [STORE_LINKS.ios, STORE_LINKS.android]; if (o.offers) o.offers.description = t('meta.offers'); return a + JSON.stringify(o) + b; });
   // specialists page in the same language
   h = h.replaceAll('href="/specialists.html"', `href="${cfg.path}specialists.html"`);
   h = version(h);

@@ -361,11 +361,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid #1A1
 .device::after{content:"";position:absolute;left:50%;top:calc(9px + 2.1%);transform:translateX(-50%);width:31%;height:3.6%;border-radius:999px;background:#000;z-index:2}
 .device img{width:100%;height:100%;object-fit:cover;border-radius:41px;background:#0e0e10}
 @media (max-width:860px){.frow{grid-template-columns:1fr;gap:36px}.frow>.part:last-child{justify-self:center}.frow .copy{max-width:none}}
-.shots{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:28px 24px 8px;scroll-padding:0 24px;scrollbar-width:none;position:relative;z-index:2}
-.shots::-webkit-scrollbar{display:none}
-.shots img{flex:0 0 auto;width:min(62vw,300px);height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:20px;border:1px solid var(--line-strong);background:var(--panel);scroll-snap-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.shots:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-@media (min-width:1000px){.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;overflow:visible;max-width:var(--maxw);margin:0 auto;padding:36px 24px 0}.shots img{width:100%}}
 .mini{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;max-width:50ch}
 .mini li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--text)}
 .mini li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto;margin-top:8px}
@@ -984,7 +979,6 @@ function applyLang(lang){
   $$('a[href$="specialists.html"]').forEach(a=>{a.href=(LANG==='ru'?'/':'/'+LANG+'/')+'specialists.html'});
   $$('a[href*="/legal/"]').forEach(a=>{a.href=a.getAttribute('href').replace(/\/legal\/(privacy-policy|terms-of-service)(-ru|-kk)?\.html/,(m,n)=>'/legal/'+n+({ru:'-ru',kk:'-kk',en:''}[LANG])+'.html')});
   $$('.device img').forEach(el=>{const sw=s=>s.replace(/\/app\/(ru|kk|en)-(\d\d)-(\d+)\.jpg(\?v=\w+)?/g,(m,l,n,w)=>`/app/${LANG}-${n}-${w}.jpg`);const s=el.getAttribute('src');if(!s.includes('/app/'+LANG+'-')){el.srcset=sw(el.getAttribute('srcset'));el.src=sw(s)}});
-  $$('.shots img').forEach(el=>{const sw=s=>s.replace(/\/shots\/(ru|kk|en)-(\d\d)-(\d+)\.jpg(\?v=\w+)?/g,(m,l,n,w)=>`/shots/${LANG}-${n}-${w}.jpg`);const s=el.getAttribute('src');if(!s.includes('/shots/'+LANG+'-')){el.srcset=sw(el.getAttribute('srcset'));el.src=sw(s)}});
   /* app screenshots follow the page language */
   $$('img[data-shot]').forEach(el=>{const src='/assets/screens/'+el.dataset.shot+'-'+LANG+'.jpg';if(!el.getAttribute('src').startsWith(src))el.src=src});
   $$('[data-split]').forEach(splitEl);

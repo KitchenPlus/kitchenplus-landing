@@ -34,7 +34,6 @@ for (const [lang, cfg] of Object.entries(LANGS)) {
   h = h.replace(/(<(\w+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, _txt, close) => t(key) ? open + esc(t(key)) + close : m);
   h = h.replace(/aria-label="[^"]*"([^>]*\sdata-i18n-aria="([^"]+)")/g, (m, rest, key) => t(key) ? `aria-label="${attr(t(key))}"${rest}` : m);
   h = h.replace(/alt="[^"]*"([^>]*\sdata-i18n-alt="([^"]+)")/g, (m, rest, key) => t(key) ? `alt="${attr(t(key))}"${rest}` : m);
-  h = h.replace(/\/assets\/shots\/ru-/g, `/assets/shots/${lang}-`);
   h = h.replace(/\/assets\/app\/ru-/g, `/assets/app/${lang}-`);
   h = h.replace(/placeholder="[^"]*"([^>]*\sdata-i18n-ph="([^"]+)")/g, (m, rest, key) => t(key) ? `placeholder="${attr(t(key))}"${rest}` : m);
   // document language and meta

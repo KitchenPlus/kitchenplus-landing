@@ -350,17 +350,18 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid #1A1
 .bleed .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,9,.9) 0%,rgba(12,10,9,.7) 45%,rgba(12,10,9,.22) 100%)}
 .bleed .wrap{position:relative}
 .bleed .text{max-width:48ch}
-.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,7vw,110px);align-items:center;padding:clamp(56px,8vw,110px) 0}
-.frow+.frow{border-top:1px dashed var(--line)}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,7vw,110px);align-items:center}
+.frow.flip{grid-template-columns:auto minmax(0,1fr)}
+.frow.flip .copy{order:2}
 .frow .copy{max-width:54ch}
 .frow h2{font-size:clamp(30px,3.6vw,46px);margin-top:4px}
 .frow .text{margin-top:18px}
 .frow .text+.text{margin-top:12px}
-.device{position:relative;width:min(300px,68vw);aspect-ratio:380/826;padding:9px;border-radius:50px;background:linear-gradient(150deg,#3a3a3e 0%,#141416 22%,#0b0b0c 60%,#2a2a2d 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 0 0 1px #000,0 30px 80px rgba(0,0,0,.65),0 0 90px rgba(212,175,55,.07)}
+.device{position:relative;width:min(300px,64vw);aspect-ratio:380/826;padding:9px;border-radius:50px;background:linear-gradient(150deg,#3a3a3e 0%,#141416 22%,#0b0b0c 60%,#2a2a2d 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),0 0 0 1px #000,0 30px 80px rgba(0,0,0,.65),0 0 90px rgba(212,175,55,.07)}
 .device::before{content:"";position:absolute;right:-3px;top:23%;width:3px;height:12%;border-radius:0 3px 3px 0;background:#26262a}
 .device::after{content:"";position:absolute;left:50%;top:calc(9px + 2.1%);transform:translateX(-50%);width:31%;height:3.6%;border-radius:999px;background:#000;z-index:2}
-.device img{width:100%;height:100%;object-fit:cover;border-radius:41px;background:#0e0e10}
-@media (max-width:860px){.frow{grid-template-columns:1fr;gap:36px}.frow>.part:last-child{justify-self:center}.frow .copy{max-width:none}}
+.device img{width:100%;height:100%;object-fit:cover;border-radius:41px;background:#0e0e10;image-rendering:auto}
+@media (max-width:860px){.frow,.frow.flip{grid-template-columns:1fr;gap:36px}.frow.flip .copy{order:0}.frow .phone-col{justify-self:center}.frow .copy{max-width:none}}
 .mini{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;max-width:50ch}
 .mini li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--text)}
 .mini li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto;margin-top:8px}
@@ -682,35 +683,47 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 
 <hr class="perf">
 
-<!-- APP: what it does, each with the real screen -->
+<!-- MENU (phone right) -->
 <section class="sec reveal" id="features">
   <div class="wrap">
-    <article class="frow" id="today">
-      <div class="copy">
-        <div class="kicker part" data-i18n="fr1.kicker"></div>
-        <h2 class="part" data-i18n="fr1.h2"></h2>
-        <p class="text part" data-i18n="fr1.text"></p>
-      </div>
-      <div class="part"><div class="device" aria-hidden="false"><img src="/assets/app/ru-01-380.jpg" srcset="/assets/app/ru-01-380.jpg 380w, /assets/app/ru-01-600.jpg 600w" sizes="(max-width:720px) 68vw, 300px" width="380" height="826" loading="lazy" decoding="async" alt="" data-i18n-alt="fr1.alt"></div></div>
-    </article>
-    <article class="frow" id="menu">
+    <article class="frow">
       <div class="copy">
         <div class="kicker part" data-i18n="fr2.kicker"></div>
         <h2 class="part" data-i18n="fr2.h2"></h2>
         <p class="text part" data-i18n="fr2.text"></p>
       </div>
-      <div class="part"><div class="device" aria-hidden="false"><img src="/assets/app/ru-04-380.jpg" srcset="/assets/app/ru-04-380.jpg 380w, /assets/app/ru-04-600.jpg 600w" sizes="(max-width:720px) 68vw, 300px" width="380" height="826" loading="lazy" decoding="async" alt="" data-i18n-alt="fr2.alt"></div></div>
+      <div class="part phone-col"><div class="device"><img src="/assets/app/ru-04-880.webp" srcset="/assets/app/ru-04-880.webp 880w, /assets/app/ru-04-1320.webp 1320w" sizes="(max-width:860px) 64vw, 300px" width="880" height="1912" loading="lazy" decoding="async" alt="" data-i18n-alt="fr2.alt"></div></div>
     </article>
-    <article class="frow" id="portions">
-      <div class="copy">
-        <div class="kicker part" data-i18n="s2.kicker"></div>
-        <h2 class="part" data-i18n="s2.h2"></h2>
-        <p class="text part" data-i18n="s2.text"></p>
-        <p class="text part" data-i18n="fr3.extra"></p>
+  </div>
+</section>
+
+<!-- S2 PORTIONS -->
+<section class="sec reveal" id="portions">
+  <div class="wrap">
+    <div class="cook">
+      <div>
+        <div class="kicker part" data-i18n="s2.kicker">Порции</div>
+        <h2 class="part" data-i18n="s2.h2">Порции на каждого, а не «на всех».</h2>
+        <p class="text part" style="margin-top:18px" data-i18n="s2.text">У каждого за столом свой коэффициент, от половины до двойной: ребёнок 0.5, мама 1.0, папа 1.2. Приложение пересчитывает каждый ингредиент под твою семью. Не «курица, 1 шт», а ровно столько, сколько уйдёт. Ни лишних покупок, ни пустых тарелок.</p>
       </div>
-      <div class="part"><div class="device" aria-hidden="false"><img src="/assets/app/ru-09-380.jpg" srcset="/assets/app/ru-09-380.jpg 380w, /assets/app/ru-09-600.jpg 600w" sizes="(max-width:720px) 68vw, 300px" width="380" height="826" loading="lazy" decoding="async" alt="" data-i18n-alt="fr3.alt"></div></div>
-    </article>
-    <article class="frow" id="list">
+      <div class="demo part" id="portions">
+          <div class="dh"><span data-i18n="s2.group">Группа · 3 человека</span><span data-i18n="s2.portions">Порции</span></div>
+          <div class="row"><label for="p1"><img src="/assets/ic/child.png" alt="" width="28" height="28" loading="lazy"><span data-i18n="s2.child">Ребёнок</span></label><input type="range" id="p1" min="0.3" max="3" step="0.1" value="0.5"><output for="p1">×0,5</output></div>
+          <div class="row"><label for="p2"><img src="/assets/ic/woman.png" alt="" width="28" height="28" loading="lazy"><span data-i18n="s2.mom">Мама</span></label><input type="range" id="p2" min="0.3" max="3" step="0.1" value="1"><output for="p2">×1,0</output></div>
+          <div class="row"><label for="p3"><img src="/assets/ic/man.png" alt="" width="28" height="28" loading="lazy"><span data-i18n="s2.dad">Папа</span></label><input type="range" id="p3" min="0.3" max="3" step="0.1" value="1.2"><output for="p3">×1,2</output></div>
+          <div class="line-item"><span class="li"><i></i><span data-i18n="s2.item">Баранина</span></span><span class="q"><b data-per="150">410</b> <span data-i18n="s2.unit">г</span></span></div>
+          <div class="line-item"><span class="li"><i></i><span data-i18n="s2.item2">Рис</span></span><span class="q"><b data-per="120">320</b> <span data-i18n="s2.unit">г</span></span></div>
+          <div class="line-item"><span class="li"><i></i><span data-i18n="s2.item3">Морковь</span></span><span class="q"><b data-per="100">270</b> <span data-i18n="s2.unit">г</span></span></div>
+          <p class="hint" data-i18n="s2.hint">Подвигай ползунки: список пересчитается.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIST + RECEIPT (phone left) -->
+<section class="sec reveal" id="list">
+  <div class="wrap">
+    <article class="frow flip">
       <div class="copy">
         <div class="kicker part" data-i18n="s3.kicker"></div>
         <h2 class="part" data-i18n="s3.h2"></h2>
@@ -721,24 +734,22 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <li data-i18n="s4.l3"></li>
         </ul>
       </div>
-      <div class="part"><div class="device" aria-hidden="false"><img src="/assets/app/ru-05-380.jpg" srcset="/assets/app/ru-05-380.jpg 380w, /assets/app/ru-05-600.jpg 600w" sizes="(max-width:720px) 68vw, 300px" width="380" height="826" loading="lazy" decoding="async" alt="" data-i18n-alt="fr4.alt"></div></div>
+      <div class="part phone-col"><div class="device"><img src="/assets/app/ru-05-880.webp" srcset="/assets/app/ru-05-880.webp 880w, /assets/app/ru-05-1320.webp 1320w" sizes="(max-width:860px) 64vw, 300px" width="880" height="1912" loading="lazy" decoding="async" alt="" data-i18n-alt="fr4.alt"></div></div>
     </article>
-    <article class="frow" id="kitchen">
+  </div>
+</section>
+
+<!-- KITCHEN (phone right) -->
+<section class="sec reveal" id="kitchen">
+  <div class="wrap">
+    <article class="frow">
       <div class="copy">
         <div class="kicker part" data-i18n="s5.kicker"></div>
         <h2 class="part" data-i18n="s5.h2"></h2>
         <p class="text part" data-i18n="s5.text"></p>
         <p class="text part" data-i18n="fr5.extra"></p>
       </div>
-      <div class="part"><div class="device" aria-hidden="false"><img src="/assets/app/ru-07-380.jpg" srcset="/assets/app/ru-07-380.jpg 380w, /assets/app/ru-07-600.jpg 600w" sizes="(max-width:720px) 68vw, 300px" width="380" height="826" loading="lazy" decoding="async" alt="" data-i18n-alt="fr5.alt"></div></div>
-    </article>
-    <article class="frow" id="diary">
-      <div class="copy">
-        <div class="kicker part" data-i18n="fr6.kicker"></div>
-        <h2 class="part" data-i18n="fr6.h2"></h2>
-        <p class="text part" data-i18n="s7.t1"></p>
-      </div>
-      <div class="part"><div class="device" aria-hidden="false"><img src="/assets/app/ru-10-380.jpg" srcset="/assets/app/ru-10-380.jpg 380w, /assets/app/ru-10-600.jpg 600w" sizes="(max-width:720px) 68vw, 300px" width="380" height="826" loading="lazy" decoding="async" alt="" data-i18n-alt="fr6.alt"></div></div>
+      <div class="part phone-col"><div class="device"><img src="/assets/app/ru-07-880.webp" srcset="/assets/app/ru-07-880.webp 880w, /assets/app/ru-07-1320.webp 1320w" sizes="(max-width:860px) 64vw, 300px" width="880" height="1912" loading="lazy" decoding="async" alt="" data-i18n-alt="fr5.alt"></div></div>
     </article>
   </div>
 </section>
@@ -770,6 +781,39 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <div class="report" id="report" role="status" data-i18n="s6.report">Списано 5 позиций. Не хватило: ничего. Полки обновлены.</div>
         <button class="again" id="again" type="button" data-i18n="s6.again">Ещё раз</button>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- S7 TRIO -->
+<section class="sec reveal" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker part" data-i18n="s7.kicker">И это тоже здесь</div>
+    <div class="trio">
+      <article class="tcard part">
+        <div class="frame"><img src="/assets/s7-diary.jpg" srcset="/assets/s7-diary-800.jpg 800w, /assets/s7-diary-1280.jpg 1280w, /assets/s7-diary.jpg 1600w" sizes="100vw" alt="Тарелка с домашней едой сверху на тёмной керамике" data-i18n-alt="alt.diary" loading="lazy" width="1200" height="900"></div>
+        <div class="body">
+          <img class="ico" src="/assets/ic/diary.png" alt="" width="64" height="64" loading="lazy">
+          <h3 data-i18n="s7.h1">Дневник питания.</h3>
+          <p data-i18n="s7.t1">Сфотографировал тарелку, калории посчитаны. Твоя норма считается по формуле из веса, роста, возраста и цели, а не «примерно 2000». Еду можно записать четырьмя способами: из плана, по фото, из каталога или руками.</p>
+        </div>
+      </article>
+      <article class="tcard part">
+        <div class="frame"><img src="/assets/s7-chef.jpg" srcset="/assets/s7-chef-800.jpg 800w, /assets/s7-chef-1280.jpg 1280w, /assets/s7-chef.jpg 1600w" sizes="100vw" alt="Человек у кухонной стойки ночью с телефоном, холодильник приоткрыт" data-i18n-alt="alt.chef" loading="lazy" width="1200" height="900"></div>
+        <div class="body">
+          <img class="ico" src="/assets/ic/chef.png" alt="" width="64" height="64" loading="lazy">
+          <h3 data-i18n="s7.h2">AI-повар.</h3>
+          <p data-i18n="s7.t2">Чат, который видит твои полки. «Что приготовить сейчас?» Ответ будет из того, что есть. «Что съесть первым?» Назовёт то, что скоро испортится. Можно спросить голосом.</p>
+        </div>
+      </article>
+      <article class="tcard part">
+        <div class="frame"><img src="/assets/s7-hands.jpg" srcset="/assets/s7-hands-800.jpg 800w, /assets/s7-hands-1280.jpg 1280w, /assets/s7-hands.jpg 1600w" sizes="100vw" alt="Несколько пар рук готовят вместе на одной столешнице" data-i18n-alt="alt.hands" loading="lazy" width="1200" height="900"></div>
+        <div class="body">
+          <img class="ico" src="/assets/ic/home.png" alt="" width="64" height="64" loading="lazy">
+          <h3 data-i18n="s7.h3">Одна кухня на всех.</h3>
+          <p data-i18n="s7.t3">Создал группу, отправил код, и календарь общий. Один спланировал, увидели все. Групп может быть несколько: «Дом», «Дача», «Родители», у каждой свой состав и свои порции.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -920,7 +964,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <nav class="shelf" id="shelf" aria-label="Разделы" data-i18n-aria="sh.aria">
       <a class="sh" href="#how"><img src="/assets/ic/plan.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="sh.how">Шаги</span></a>
       <a class="sh" href="#who"><img src="/assets/ic/woman.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="sw.kicker">Для кого</span></a>
-      <a class="sh" href="#menu"><img src="/assets/ic/catalog.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="fr2.kicker">Меню</span></a>
+      <a class="sh" href="#features"><img src="/assets/ic/catalog.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="fr2.kicker">Меню</span></a>
       <a class="sh" href="#portions"><img src="/assets/ic/child.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="s2.kicker">Порции</span></a>
       <a class="sh" href="#list"><img src="/assets/ic/receipt.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="s3.kicker">Список покупок</span></a>
       <a class="sh" href="#kitchen"><img src="/assets/ic/home.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="s5.kicker">Моя кухня</span></a>
@@ -978,7 +1022,7 @@ function applyLang(lang){
   $$('[data-i18n-alt]').forEach(el=>{const v=t(el.dataset.i18nAlt);if(v)el.alt=v});
   $$('a[href$="specialists.html"]').forEach(a=>{a.href=(LANG==='ru'?'/':'/'+LANG+'/')+'specialists.html'});
   $$('a[href*="/legal/"]').forEach(a=>{a.href=a.getAttribute('href').replace(/\/legal\/(privacy-policy|terms-of-service)(-ru|-kk)?\.html/,(m,n)=>'/legal/'+n+({ru:'-ru',kk:'-kk',en:''}[LANG])+'.html')});
-  $$('.device img').forEach(el=>{const sw=s=>s.replace(/\/app\/(ru|kk|en)-(\d\d)-(\d+)\.jpg(\?v=\w+)?/g,(m,l,n,w)=>`/app/${LANG}-${n}-${w}.jpg`);const s=el.getAttribute('src');if(!s.includes('/app/'+LANG+'-')){el.srcset=sw(el.getAttribute('srcset'));el.src=sw(s)}});
+  $$('.device img').forEach(el=>{const sw=s=>s.replace(/\/app\/(ru|kk|en)-(\d\d)-(\d+)\.webp(\?v=\w+)?/g,(m,l,n,w)=>`/app/${LANG}-${n}-${w}.webp`);const s=el.getAttribute('src');if(!s.includes('/app/'+LANG+'-')){el.srcset=sw(el.getAttribute('srcset'));el.src=sw(s)}});
   /* app screenshots follow the page language */
   $$('img[data-shot]').forEach(el=>{const src='/assets/screens/'+el.dataset.shot+'-'+LANG+'.jpg';if(!el.getAttribute('src').startsWith(src))el.src=src});
   $$('[data-split]').forEach(splitEl);

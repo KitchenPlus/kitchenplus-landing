@@ -21,7 +21,7 @@ const I18N = w.KP_I18N;
 const hashes = new Map();
 const walk = d => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) walk(p); else hashes.set(p.slice('site/assets/'.length).split('\\').join('/'), createHash('md5').update(readFileSync(p)).digest('hex').slice(0, 8)); } };
 walk('site/assets');
-const version = html => html.replace(/\/assets\/([\w./-]+\.(?:mp4|jpg|png|js|woff2|svg|css))(?![\w?])/g, (m, f) => hashes.has(f) ? `/assets/${f}?v=${hashes.get(f)}` : m);
+const version = html => html.replace(/\/assets\/([\w./-]+\.(?:mp4|jpg|png|webp|js|woff2|svg|css))(?![\w?])/g, (m, f) => hashes.has(f) ? `/assets/${f}?v=${hashes.get(f)}` : m);
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const attr = s => esc(s).replace(/"/g, '&quot;');

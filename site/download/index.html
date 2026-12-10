@@ -69,7 +69,9 @@ p{margin:0 0 22px;color:var(--text-2);text-wrap:pretty}
   };
   var qs=new URLSearchParams(location.search);
   var st=null;try{st=localStorage.getItem('kp-lang')}catch(e){}
-  var lang=(qs.get('lang')||st||navigator.language||'ru').slice(0,2).toLowerCase();
+  var nl=(navigator.language||'').slice(0,2).toLowerCase(),kz=false;try{kz=/^Asia\/(Almaty|Qostanay|Aqtobe|Aqtau|Atyrau|Oral|Qyzylorda)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){}
+  if(nl!=='kk'&&nl!=='ru'&&kz)nl='ru';
+  var lang=(qs.get('lang')||st||nl||'ru').slice(0,2).toLowerCase();
   if(!T[lang]) lang='ru';
   var t=T[lang];
   document.documentElement.lang=lang;

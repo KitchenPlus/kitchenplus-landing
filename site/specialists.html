@@ -78,7 +78,7 @@ p{margin:0}
 
 /* Языки */
 .lang{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px}
-.lang a{font:500 11px/1 var(--mono);letter-spacing:.08em;color:var(--text-2);text-decoration:none;padding:7px 9px;border-radius:999px;transition:color .25s,background .25s}
+.lang a{font:500 12px/1 var(--mono);letter-spacing:.08em;color:var(--text-2);text-decoration:none;padding:12px 11px;border-radius:999px;transition:color .25s,background .25s}
 .lang a:hover{color:var(--text)}
 .lang a[aria-current="true"]{background:rgba(255,255,255,.08);color:var(--text)}
 
@@ -165,7 +165,7 @@ p{margin:0}
 /* Footer */
 .foot{border-top:1px solid var(--line);padding:44px 0;color:var(--text-2);font-size:14px}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
-.foot a{color:var(--text-2);text-decoration:none;transition:color .25s}
+.foot a{color:var(--text-2);text-decoration:none;transition:color .25s;display:inline-block;padding:10px 0}
 .foot a:hover{color:var(--accent)}
 
 /* Reveal */
@@ -777,17 +777,20 @@ p{margin:0}
   if (cl) {
     var clv = document.getElementById('clv'), used = document.getElementById('used'),
         packs = document.getElementById('packs'), seats = document.querySelectorAll('.seat');
+    // Store prices: tenge on the Russian and Kazakh pages, dollars on the English one (same rule as the main page).
+    var CUR = 'KZT';
+    var PR = CUR === 'USD' ? { base: 39.99, p10: 9.99, p20: 18.99 } : { base: 9990, p10: 2590, p20: 4990 };
     var word = function(n){ var d = n % 10, h = n % 100;
       if (d === 1 && h !== 11) return 'клиента'; return 'клиентов'; };
     var draw = function(){
       var n = +cl.value;
       // Packs as sold in the stores: +10 for 2 590 ₸, +20 for 4 990 ₸, both together up to 45.
       var extra = n - 15, add = extra <= 0 ? 0 : extra <= 10 ? 10 : extra <= 20 ? 20 : 30;
-      var price = add === 10 ? 2590 : add === 20 ? 4990 : add === 30 ? 7580 : 0;
+      var price = add === 10 ? PR.p10 : add === 20 ? PR.p20 : add === 30 ? PR.p10 + PR.p20 : 0;
       var capacity = 15 + add;
-      var sum = 9990 + price;
+      var sum = PR.base + price;
       var label = add === 30 ? '+10 и +20 мест' : '+' + add + ' мест';
-      var money = function(v){ return v.toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₸'; };
+      var money = function(v){ return CUR === 'USD' ? '$' + v.toFixed(2) : v.toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₸'; };
       clv.textContent = n;
       used.textContent = n + ' / ' + capacity;
       packs.textContent = add ? label : 'не нужно';
@@ -796,7 +799,7 @@ p{margin:0}
       cl.style.setProperty('--v', ((n - 1) / 44 * 100).toFixed(1) + '%');
       seats.forEach(function(s, i){ s.classList.toggle('on', i < Math.min(n, 15)); });
       document.getElementById('seatnote').textContent =
-        n <= 15 ? 'Хватает тарифа: ' + n + ' ' + word(n) + ' из 15 мест'
+        n <= 15 ? 'Хватает тарифа: ' + n + ' из 15 мест'
                 : 'Нужна докупка: ' + label + ' за ' + money(price);
     };
     cl.addEventListener('input', draw);

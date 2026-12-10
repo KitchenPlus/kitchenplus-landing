@@ -62,13 +62,14 @@ p{margin:0 0 22px;color:var(--text-2);text-wrap:pretty}
   var T={
     ru:{title:'Скачайте KitchenPlus',text:'Меню на неделю для всей семьи, а список покупок соберётся сам.',avail:'Доступно в',ios:'Загрузите в',invited:'Вас пригласили в группу?',
         steps:['При первом входе нажмите ','«У меня есть код приглашения»',' и введите код из сообщения. Если приложение уже настроено: ','«Мои группы»',' → ','«Войти по коду»','.']},
-    kk:{title:'KitchenPlus жүктеп алыңыз',text:'Бүкіл отбасына арналған апталық мәзір, ал сатып алу тізімі өзі жиналады.',avail:'қолжетімді',ios:'Жүктеп алу',invited:'Сізді топқа шақырды ма?',
+    kk:{title:'KitchenPlus жүктеп алыңыз',text:'Бүкіл отбасына арналған апталық мәзір, ал сатып алу тізімі өзі жиналады.',avail:'Қолжетімді',ios:'Жүктеп алу',invited:'Сізді топқа шақырды ма?',
         steps:['Алғаш кіргенде ','«Менде шақыру коды бар»',' батырмасын басып, хабарламадағы кодты енгізіңіз. Қосымша бапталып қойған болса: ','«Менің топтарым»',' → ','«Код арқылы кіру»','.']},
     en:{title:'Get KitchenPlus',text:'A weekly menu for the whole family, and the shopping list builds itself.',avail:'Get it on',ios:'Download on the',invited:'Invited to a group?',
         steps:['On first sign-in, tap ','\u201cI have an invite code\u201d',' and enter the code from the message. Already set up: ','\u201cMy Groups\u201d',' \u2192 ','\u201cJoin by Code\u201d','.']}
   };
   var qs=new URLSearchParams(location.search);
-  var lang=(qs.get('lang')||navigator.language||'ru').slice(0,2).toLowerCase();
+  var st=null;try{st=localStorage.getItem('kp-lang')}catch(e){}
+  var lang=(qs.get('lang')||st||navigator.language||'ru').slice(0,2).toLowerCase();
   if(!T[lang]) lang='ru';
   var t=T[lang];
   document.documentElement.lang=lang;

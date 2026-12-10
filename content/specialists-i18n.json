@@ -461,7 +461,7 @@
       "kind": "text",
       "ru": "15 мест в тарифе · +10 мест за 2 590 ₸ · +20 за 4 990 ₸ · до 45",
       "kk": "Тарифте 15 орын · +10 орын 2 590 ₸ · +20 орын 4 990 ₸ · 45-ке дейін",
-      "en": "15 seats in the plan · +10 seats for 2,590 ₸ · +20 for 4,990 ₸ · up to 45"
+      "en": "15 seats in the plan · +10 seats for $9.99 · +20 for $18.99 · up to 45"
     },
     {
       "kind": "text",
@@ -497,7 +497,7 @@
       "kind": "text",
       "ru": "9 990 ₸",
       "kk": null,
-      "en": "9,990 ₸"
+      "en": "$39.99"
     },
     {
       "kind": "text",
@@ -887,7 +887,7 @@
       "kind": "text",
       "ru": "Нужно больше — +10 мест за 2 590 ₸ или +20 за 4 990 ₸",
       "kk": "Көбірек керек болса — +10 орын 2 590 ₸ немесе +20 орын 4 990 ₸",
-      "en": "Need more — +10 seats for 2,590 ₸ or +20 for 4,990 ₸"
+      "en": "Need more — +10 seats for $9.99 or +20 for $18.99"
     },
     {
       "kind": "text",
@@ -995,7 +995,7 @@
       "kind": "text",
       "ru": "9 990 ₸ в месяц, в тариф входит 15 клиентов. Нужно больше — +10 мест за 2 590 ₸ или +20 за 4 990 ₸ в месяц, всего до сорока пяти. Первые 14 дней бесплатно, отменить подписку можно в любой момент в настройках App Store или Google Play.",
       "kk": "Айына 9 990 ₸, тарифке 15 клиент кіреді. Көбірек керек болса — айына +10 орын 2 590 ₸ немесе +20 орын 4 990 ₸, барлығы қырық беске дейін. Алғашқы 14 күн тегін, жазылымнан кез келген уақытта App Store немесе Google Play баптауларында бас тартуға болады.",
-      "en": "9,990 ₸ a month, with 15 clients included. Need more — +10 seats for 2,590 ₸ or +20 for 4,990 ₸ a month, up to forty-five in total. The first 14 days are free, and you can cancel any time in your App Store or Google Play settings."
+      "en": "$39.99 a month, with 15 clients included. Need more — +10 seats for $9.99 or +20 for $18.99 a month, up to forty-five in total. The first 14 days are free, and you can cancel any time in your App Store or Google Play settings."
     },
     {
       "kind": "text",
@@ -1052,12 +1052,6 @@
       "en": "Extra seats needed: "
     },
     {
-      "kind": "raw",
-      "ru": "v.toLocaleString('ru-RU').replace(/\\u00A0/g, ' ') + ' ₸';",
-      "kk": null,
-      "en": "v.toLocaleString('en-US') + ' ₸';"
-    },
-    {
       "kind": "js",
       "ru": "+10 и +20 мест",
       "kk": "+10 және +20 орын",
@@ -1068,6 +1062,12 @@
       "ru": " за ",
       "kk": " — ",
       "en": " for "
+    },
+    {
+      "kind": "raw",
+      "ru": "var CUR = 'KZT';",
+      "kk": null,
+      "en": "var CUR = 'USD';"
     }
   ]
 }

@@ -495,7 +495,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid #1A1
 .dockbar .store{flex:1;justify-content:center;min-height:46px;padding:6px 12px 6px 10px}
 .dockbar .store b{font-size:15px}
 .dockbar .store small{font-size:10px}
-@media (max-width:720px){.b4 .small,.hero-static .small,.step .lab,.step .n,.chip .ct,.hint,.shelfcard .sl,.pitem .tag,.shelf .sl,.note,.seg button,.ynote,.download .small,.cue,.demo .dh,.plan .more{font-size:12px}.phone .lab,.sh .lbl{font-size:11px}.store small,.dockbar .store small{font-size:11px}.lang button{padding:10px 12px}.seg button{min-height:40px}footer nav a{display:inline-block;padding:8px 0}}
+@media (max-width:400px){.nav .wrap{gap:10px}.nav-right{gap:8px}.logo{font-size:21px;gap:8px}.nav-right .btn{padding:0 .75rem}}
+@media (max-width:720px){.lang button{font-size:12px}.again{padding:10px 4px}.proof .ico{left:-12px}.proof{padding-left:68px}.b4 .small,.hero-static .small,.step .lab,.step .n,.chip .ct,.hint,.shelfcard .sl,.pitem .tag,.shelf .sl,.note,.seg button,.ynote,.download .small,.cue,.demo .dh,.plan .more{font-size:12px}.phone .lab,.sh .lbl{font-size:11px}.store small,.dockbar .store small{font-size:11px}.lang button{padding:10px 12px}.seg button{min-height:40px}footer nav a{display:inline-block;padding:8px 0}}
 @media (max-width:720px) and (pointer:coarse){.dockbar{display:flex}.cue{bottom:calc(88px + env(safe-area-inset-bottom))}.b4 .ctas{display:none}}
 /* the phone's own store goes first */
 .os-android .store[data-store="android"],.os-ios .store[data-store="ios"]{order:-1}
@@ -1005,7 +1006,6 @@ try{const qp=new URLSearchParams(location.search).get('lang');const st=localStor
 const t=k=>(I18N[LANG]&&I18N[LANG][k])||(I18N.ru&&I18N.ru[k])||'';
 function applyLang(lang){
   LANG=I18N[lang]?lang:'ru';
-  try{localStorage.setItem('kp-lang',LANG)}catch(e){}
   document.documentElement.lang=LANG;
   document.title=t('meta.title');
   const md=$('meta[name="description"]');if(md)md.content=t('meta.desc');
@@ -1022,6 +1022,8 @@ function applyLang(lang){
   $$('[data-i18n-aria]').forEach(el=>{const v=t(el.dataset.i18nAria);if(v)el.setAttribute('aria-label',v)});
   $$('[data-i18n-ph]').forEach(el=>{const v=t(el.dataset.i18nPh);if(v)el.placeholder=v});
   $$('[data-i18n-alt]').forEach(el=>{const v=t(el.dataset.i18nAlt);if(v)el.alt=v});
+  $$('a[href$="specialists.html"]').forEach(a=>{a.href=(LANG==='ru'?'/':'/'+LANG+'/')+'specialists.html'});
+  $$('a[href*="/legal/"]').forEach(a=>{a.href=a.getAttribute('href').replace(/\/legal\/(privacy-policy|terms-of-service)(-ru|-kk)?\.html/,(m,n)=>'/legal/'+n+({ru:'-ru',kk:'-kk',en:''}[LANG])+'.html')});
   $$('.shots img').forEach(el=>{const sw=s=>s.replace(/\/shots\/(ru|kk|en)-(\d\d)-(\d+)\.jpg(\?v=\w+)?/g,(m,l,n,w)=>`/shots/${LANG}-${n}-${w}.jpg`);const s=el.getAttribute('src');if(!s.includes('/shots/'+LANG+'-')){el.srcset=sw(el.getAttribute('srcset'));el.src=sw(s)}});
   /* app screenshots follow the page language */
   $$('img[data-shot]').forEach(el=>{const src='/assets/screens/'+el.dataset.shot+'-'+LANG+'.jpg';if(!el.getAttribute('src').startsWith(src))el.src=src});
@@ -1041,7 +1043,7 @@ function splitEl(el){
   words.forEach((w,i)=>{const s=document.createElement('span');s.className='w';s.textContent=w;s.style.setProperty('--th',(i/words.length*spread+r()*.05).toFixed(3));vis.appendChild(s);if(i<words.length-1)vis.appendChild(document.createTextNode(' '))});
   el.appendChild(vis);
 }
-$$('.lang button').forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>{applyLang(b.dataset.lang);try{localStorage.setItem('kp-lang',LANG)}catch(e){}}));
 
 /* ---------- Nav ---------- */
 const nav=$('#nav'), menuBtn=$('#menu-btn'), navLinks=$('#nav-links');
@@ -1268,7 +1270,7 @@ function renderPrices(){
     const f=v=>fmtPrice(v,CUR);
     el.innerHTML=String(t('s10.saveYear')).replace(/</g,'&lt;').replace('{full}','<s>'+f(m)+'</s>').replace('{m}','<b>'+f(CUR==='USD'?Math.round(pm*100)/100:Math.round(pm))+'</b>')});
   const key=PERIOD==='year'?'s10.perYear':'s10.perMonth';
-  $$('.plan .per').forEach(el=>{el.dataset.i18n=key;const v=PERIOD==='year'?'':t(key);if(el.textContent!==v)el.textContent=v});
+  $$('.plan .per').forEach(el=>{el.dataset.i18n=key;const v=t(key);if(el.textContent!==v)el.textContent=v});
   $$('#period button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.period===PERIOD)));
 }
 $$('#period button').forEach(b=>b.addEventListener('click',()=>{PERIOD=b.dataset.period;renderPrices()}));

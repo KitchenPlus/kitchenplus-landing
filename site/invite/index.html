@@ -59,10 +59,11 @@ p{margin:0 0 22px;color:var(--text-2);text-wrap:pretty}
   var T={
     ru:{title:'Приглашение в KitchenPlus',text:'Вас пригласил специалист. Откройте приглашение в приложении и выберите, какие данные ему показывать.',open:'Открыть в приложении',noapp:'Приложения ещё нет?',avail:'Доступно в',ios:'Загрузите в'},
     en:{title:'You\u2019re invited to KitchenPlus',text:'A specialist has invited you. Open the invitation in the app and choose which data to share with them.',open:'Open in the app',noapp:'Don\u2019t have the app yet?',avail:'Get it on',ios:'Download on the'},
-    kk:{title:'KitchenPlus-\u049B\u0430 \u0448\u0430\u049B\u044B\u0440\u0443',text:'\u0421\u0456\u0437\u0434\u0456 \u043C\u0430\u043C\u0430\u043D \u0448\u0430\u049B\u044B\u0440\u0434\u044B. \u0428\u0430\u049B\u044B\u0440\u0443\u0434\u044B \u049B\u043E\u0441\u044B\u043C\u0448\u0430\u0434\u0430 \u0430\u0448\u044B\u043F, \u043E\u0493\u0430\u043D \u049B\u0430\u043D\u0434\u0430\u0439 \u0434\u0435\u0440\u0435\u043A\u0442\u0435\u0440 \u043A\u04E9\u0440\u0456\u043D\u0435\u0442\u0456\u043D\u0456\u043D \u0442\u0430\u04A3\u0434\u0430\u04A3\u044B\u0437.',open:'\u049A\u043E\u0441\u044B\u043C\u0448\u0430\u0434\u0430 \u0430\u0448\u0443',noapp:'\u049A\u043E\u0441\u044B\u043C\u0448\u0430 \u04D9\u043B\u0456 \u0436\u043E\u049B \u043F\u0430?',avail:'\u049B\u043E\u043B\u0436\u0435\u0442\u0456\u043C\u0434\u0456',ios:'Жүктеп алу'}
+    kk:{title:'KitchenPlus-\u049B\u0430 \u0448\u0430\u049B\u044B\u0440\u0443',text:'\u0421\u0456\u0437\u0434\u0456 \u043C\u0430\u043C\u0430\u043D \u0448\u0430\u049B\u044B\u0440\u0434\u044B. \u0428\u0430\u049B\u044B\u0440\u0443\u0434\u044B \u049B\u043E\u0441\u044B\u043C\u0448\u0430\u0434\u0430 \u0430\u0448\u044B\u043F, \u043E\u0493\u0430\u043D \u049B\u0430\u043D\u0434\u0430\u0439 \u0434\u0435\u0440\u0435\u043A\u0442\u0435\u0440 \u043A\u04E9\u0440\u0456\u043D\u0435\u0442\u0456\u043D\u0456\u043D \u0442\u0430\u04A3\u0434\u0430\u04A3\u044B\u0437.',open:'\u049A\u043E\u0441\u044B\u043C\u0448\u0430\u0434\u0430 \u0430\u0448\u0443',noapp:'\u049A\u043E\u0441\u044B\u043C\u0448\u0430 \u04D9\u043B\u0456 \u0436\u043E\u049B \u043F\u0430?',avail:'\u049A\u043E\u043B\u0436\u0435\u0442\u0456\u043C\u0434\u0456',ios:'Жүктеп алу'}
   };
   var qs=new URLSearchParams(location.search);
-  var lang=(qs.get('lang')||navigator.language||'ru').slice(0,2).toLowerCase();
+  var st=null;try{st=localStorage.getItem('kp-lang')}catch(e){}
+  var lang=(qs.get('lang')||st||navigator.language||'ru').slice(0,2).toLowerCase();
   if(!T[lang]) lang='ru';
   var t=T[lang];
   document.documentElement.lang=lang;

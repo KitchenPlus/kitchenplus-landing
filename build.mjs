@@ -8,6 +8,9 @@ rmSync('dist', { recursive: true, force: true });
 cpSync('site', 'dist', { recursive: true });
 
 const ORIGIN = 'https://kitchenplus.kz';
+// The one place for store links: every page gets them at build time (__STORE_IOS__ / __STORE_ANDROID__).
+const STORE_LINKS = { ios: 'https://apps.apple.com/app/id6844004013', android: 'https://play.google.com/store/apps/details?id=com.stolerdv.kitchenplus' };
+const LEGAL_SUFFIX = { ru: '-ru', kk: '-kk', en: '' };
 const LANGS = { ru: { path: '/', locale: 'ru_RU' }, kk: { path: '/kk/', locale: 'kk_KZ' }, en: { path: '/en/', locale: 'en_US' } };
 
 // dictionary
@@ -30,6 +33,8 @@ for (const [lang, cfg] of Object.entries(LANGS)) {
   // text of every element that carries data-i18n and has no child tags
   h = h.replace(/(<(\w+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>)([^<]*)(<\/\2>)/g, (m, open, tag, key, _txt, close) => t(key) ? open + esc(t(key)) + close : m);
   h = h.replace(/aria-label="[^"]*"([^>]*\sdata-i18n-aria="([^"]+)")/g, (m, rest, key) => t(key) ? `aria-label="${attr(t(key))}"${rest}` : m);
+  h = h.replace(/alt="[^"]*"([^>]*\sdata-i18n-alt="([^"]+)")/g, (m, rest, key) => t(key) ? `alt="${attr(t(key))}"${rest}` : m);
+  h = h.replace(/\/assets\/shots\/ru-/g, `/assets/shots/${lang}-`);
   h = h.replace(/placeholder="[^"]*"([^>]*\sdata-i18n-ph="([^"]+)")/g, (m, rest, key) => t(key) ? `placeholder="${attr(t(key))}"${rest}` : m);
   // document language and meta
   const url = ORIGIN + cfg.path;
@@ -46,6 +51,8 @@ for (const [lang, cfg] of Object.entries(LANGS)) {
   h = h.replace(/<meta property="og:locale:alternate" content="[^"]*">\n?/g, '');
   h = h.replace('<meta property="og:site_name" content="KitchenPlus">', '<meta property="og:site_name" content="KitchenPlus">\n' + Object.entries(LANGS).filter(([l]) => l !== lang).map(([, c]) => `<meta property="og:locale:alternate" content="${c.locale}">`).join('\n'));
   if (lang !== 'ru') h = h.replace('<meta name="viewport"', `<meta name="kp-lang" content="${lang}">\n<meta name="viewport"`);
+  // legal links in the page language
+  h = h.replace(/\/legal\/(privacy-policy|terms-of-service)-ru\.html/g, (m, n) => `/legal/${n}${LEGAL_SUFFIX[lang]}.html`);
   // app screenshots per language
   h = h.replace(/(\/assets\/screens\/(list|kitchen))-ru\.jpg/g, `$1-${lang}.jpg`);
   // language buttons pressed state
@@ -87,7 +94,7 @@ for (const [lang, cfg] of Object.entries(LANGS)) {
       .replaceAll('href="/"', `href="${base}"`)
       .replace('data-l="ru" aria-current="true"', 'data-l="ru"')
       .replace(`data-l="${lang}"`, `data-l="${lang}" aria-current="true"`);
-    if (lang === 'en') h = h.replaceAll('/legal/privacy-policy-ru.html', '/legal/privacy-policy.html').replaceAll('/legal/terms-of-service-ru.html', '/legal/terms-of-service.html');
+    h = h.replaceAll('/legal/privacy-policy-ru.html', `/legal/privacy-policy${LEGAL_SUFFIX[lang]}.html`).replaceAll('/legal/terms-of-service-ru.html', `/legal/terms-of-service${LEGAL_SUFFIX[lang]}.html`);
     if (miss.length) console.warn(`specialists ${lang}: ${miss.length} strings not found in the Russian source, update content/specialists-i18n.json:\n  - ` + miss.join('\n  - '));
     if (lang === 'en') { const left = [...new Set((h.slice(h.indexOf('<body')).replace(/<!--[\s\S]*?-->/g, '').replace(/\/\/[^\n]*/g, '').match(/[А-Яа-яЁё][А-Яа-яЁё ,.:«»—-]{2,}/g) || []))].filter(x => !/^\s*$/.test(x)); if (left.length) console.warn('specialists en: Cyrillic left on the page:\n  - ' + left.slice(0, 20).join('\n  - ')); }
     mkdirSync(`dist/${lang}`, { recursive: true });
@@ -100,6 +107,11 @@ const alts = Object.entries(LANGS).map(([l, c]) => `    <xhtml:link rel="alterna
 const urls = Object.values(LANGS).map(c => `  <url>\n    <loc>${ORIGIN}${c.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${c.path === '/' ? '1.0' : '0.9'}</priority>\n${alts}\n  </url>`).join('\n');
 const spAlts = Object.entries(LANGS).map(([l, c]) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${ORIGIN}${c.path}specialists.html"/>`).join('\n') + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/specialists.html"/>`;
 const pages = Object.values(LANGS).map(c => `  <url>\n    <loc>${ORIGIN}${c.path}specialists.html</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n${spAlts}\n  </url>`).join('\n');
-const legal = ['privacy-policy-ru', 'privacy-policy', 'terms-of-service-ru', 'terms-of-service'].map(n => `  <url><loc>${ORIGIN}/legal/${n}.html</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>`).join('\n');
+const legal = ['privacy-policy-ru', 'privacy-policy', 'privacy-policy-kk', 'terms-of-service-ru', 'terms-of-service', 'terms-of-service-kk'].map(n => `  <url><loc>${ORIGIN}/legal/${n}.html</loc><lastmod>2026-05-26</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>`).join('\n');
 writeFileSync('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n${pages}\n${legal}\n</urlset>\n`);
+// store links into every built page
+{
+  const fill = d => { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) fill(p); else if (p.endsWith('.html')) { const s = readFileSync(p, 'utf8'); if (s.includes('__STORE_')) writeFileSync(p, s.replaceAll('__STORE_IOS__', STORE_LINKS.ios).replaceAll('__STORE_ANDROID__', STORE_LINKS.android)); } } };
+  fill('dist');
+}
 console.log('dist ready:', Object.keys(LANGS).join(', '), '|', hashes.size, 'assets versioned');

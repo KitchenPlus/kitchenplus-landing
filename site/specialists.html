@@ -278,7 +278,7 @@ p{margin:0}
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="/"><img src="/assets/icon.png" alt="" width="30" height="30"><span class="word">Kitchen<b>Plus</b></span></a>
+    <a class="logo" href="/"><img src="/assets/icon-96.png" alt="" width="30" height="30"><span class="word">Kitchen<b>Plus</b></span></a>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Язык"><a href="/specialists.html" data-l="ru" aria-current="true">RU</a><a href="/kk/specialists.html" data-l="kk">KZ</a><a href="/en/specialists.html" data-l="en">EN</a></div>
       <a class="back" href="/#pricing">Тарифы</a>
@@ -454,7 +454,7 @@ p{margin:0}
       <div class="rw"><dt>План и список покупок</dt><dd>Собираешь меню в календаре клиента, список продуктов к нему считается сам.</dd></div>
       <div class="rw"><dt>Свои заметки</dt><dd>Видны только тебе. Клиент их не читает.</dd></div>
       <div class="rw"><dt>Шаблоны планов</dt><dd>Собрал «неделя, 1600 ккал, без лактозы» один раз — выдаёшь за минуту следующему.</dd></div>
-      <div class="rw"><dt>Публичная страница</dt><dd>Твоё имя, описание, ссылки и твои рецепты по адресу вида kitchenplus.kz/@name.</dd></div>
+      <div class="rw"><dt>Публичная страница</dt><dd>Твоё имя, описание, ссылки и рецепты — на странице автора в приложении.</dd></div>
     </dl>
 
     <div class="week" id="week">
@@ -509,7 +509,7 @@ p{margin:0}
           <div class="seat on"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19c0-3.6 2.9-5.6 6.5-5.6s6.5 2 6.5 5.6"/></svg></div>
           <div class="seat on"><svg viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.5"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19c0-3.6 2.9-5.6 6.5-5.6s6.5 2 6.5 5.6"/></svg></div>
         </div>
-        <p class="seatnote" id="seatnote">15 мест в тарифе · +10 мест за 4 990 ₸ · до 45</p>
+        <p class="seatnote" id="seatnote">15 мест в тарифе · +10 мест за 2 590 ₸ · +20 за 4 990 ₸ · до 45</p>
         <div class="calc">
           <label for="cl">Сколько клиентов ты ведёшь: <b id="clv" style="color:var(--text)">12</b></label>
           <input type="range" id="cl" min="1" max="45" step="1" value="12">
@@ -646,7 +646,7 @@ p{margin:0}
         <li>Планы питания и списки покупок</li>
         <li>Вес и замеры с графиками</li>
         <li>До 250 своих рецептов</li>
-        <li>Нужно больше — плюс десять мест за 4 990 ₸</li>
+        <li>Нужно больше — +10 мест за 2 590 ₸ или +20 за 4 990 ₸</li>
       </ul>
       <div class="ctas" style="justify-content:center;margin-top:32px">
         <a class="btn btn-gold" href="/#download">Скачать приложение</a>
@@ -688,7 +688,7 @@ p{margin:0}
       </details>
       <details class="qa">
         <summary>Сколько это стоит?</summary>
-        <p>9 990 ₸ в месяц, в тариф входит 15 клиентов. Нужно больше — плюс десять мест за 4 990 ₸, до сорока пяти. Первые 14 дней бесплатно, отменить подписку можно в любой момент в настройках App Store или Google Play.</p>
+        <p>9 990 ₸ в месяц, в тариф входит 15 клиентов. Нужно больше — +10 мест за 2 590 ₸ или +20 за 4 990 ₸ в месяц, всего до сорока пяти. Первые 14 дней бесплатно, отменить подписку можно в любой момент в настройках App Store или Google Play.</p>
       </details>
     </div>
   </div>
@@ -781,19 +781,23 @@ p{margin:0}
       if (d === 1 && h !== 11) return 'клиента'; return 'клиентов'; };
     var draw = function(){
       var n = +cl.value;
-      var packsNeeded = Math.max(0, Math.ceil((n - 15) / 10));
-      var capacity = 15 + packsNeeded * 10;
-      var sum = 9990 + packsNeeded * 4990;
+      // Packs as sold in the stores: +10 for 2 590 ₸, +20 for 4 990 ₸, both together up to 45.
+      var extra = n - 15, add = extra <= 0 ? 0 : extra <= 10 ? 10 : extra <= 20 ? 20 : 30;
+      var price = add === 10 ? 2590 : add === 20 ? 4990 : add === 30 ? 7580 : 0;
+      var capacity = 15 + add;
+      var sum = 9990 + price;
+      var label = add === 30 ? '+10 и +20 мест' : '+' + add + ' мест';
+      var money = function(v){ return v.toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₸'; };
       clv.textContent = n;
       used.textContent = n + ' / ' + capacity;
-      packs.textContent = packsNeeded ? '+' + (packsNeeded * 10) + ' мест' : 'не нужно';
+      packs.textContent = add ? label : 'не нужно';
       document.getElementById('total').textContent =
-        sum.toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₸';
+        money(sum);
       cl.style.setProperty('--v', ((n - 1) / 44 * 100).toFixed(1) + '%');
       seats.forEach(function(s, i){ s.classList.toggle('on', i < Math.min(n, 15)); });
       document.getElementById('seatnote').textContent =
         n <= 15 ? 'Хватает тарифа: ' + n + ' ' + word(n) + ' из 15 мест'
-                : 'Нужна докупка: ' + packsNeeded + ' × 10 мест по 4 990 ₸';
+                : 'Нужна докупка: ' + label + ' за ' + money(price);
     };
     cl.addEventListener('input', draw);
     draw();

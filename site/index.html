@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6844004013">
 <title>KitchenPlus. Твой главный помощник на кухне</title>
 <meta name="description" content="Меню на любой срок, список покупок, который пишется сам, сканер чеков и учёт продуктов дома. Порции считаются на каждого. Русский, казахский, английский.">
 <meta name="theme-color" content="#0C0A09">
@@ -33,8 +34,9 @@
      and 1vh changes with it: the 460vh hero then grows or shrinks and everything below jumps. On touch screens --vh is taken once
      and renewed only when the width changes (rotation). -->
 <script>(function(){var d=document.documentElement,c=matchMedia('(pointer:coarse)'),w=-1;function s(){if(c.matches&&innerWidth===w)return;w=innerWidth;d.style.setProperty('--vh',innerHeight/100+'px')}s();addEventListener('resize',s)})();</script>
-<!-- Yandex.Metrika counter. Goals sent by the page (create them in Metrika as JavaScript events): store_click, lang_change, pricing_period, plan_details, view_pricing, view_download, view_faq, faq_open, demo_cook_done, waitlist_submit -->
-<script>window.KP_YM=112500260;</script>
+<!-- Yandex.Metrika counter. Goals sent by the page (create them in Metrika as JavaScript events): store_click, lang_change, pricing_period, plan_details, view_pricing, view_download, view_faq, faq_open, demo_cook_done -->
+<script>window.KP_YM=112500260;
+(function(){var u=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/i.test(u);window.KP_OS=ios?'ios':and?'android':'';if(window.KP_OS)document.documentElement.classList.add('os-'+window.KP_OS)})();</script>
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
@@ -43,7 +45,7 @@
         k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=112500260', 'ym');
 
-    ym(112500260, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    ym(112500260, 'init', {ssr:true, webvisor:!matchMedia('(pointer:coarse)').matches, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/112500260" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
@@ -59,21 +61,12 @@
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-600-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-600-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/jetbrains-mono-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/jetbrains-mono-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/jetbrains-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
-@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/jetbrains-mono-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/manrope-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/manrope-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/manrope-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/manrope-500-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/manrope-500-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/manrope-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/manrope-600-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/manrope-600-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/manrope-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/jetbrains-mono-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/jetbrains-mono-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/jetbrains-mono-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/manrope-400-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/manrope-400-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/manrope-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 </style>
 <style>
 :root{
@@ -89,8 +82,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--canvas);color:var(--text);font:400 18px/1.6 var(--body);overflow-x:hidden;overflow-x:clip;opacity:0;animation:pagein 1.1s var(--ease-out) forwards}
-@keyframes pagein{to{opacity:1}}
+body{margin:0;background:var(--canvas);color:var(--text);font:400 18px/1.6 var(--body);overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;line-height:1.08;margin:0}
@@ -172,7 +164,7 @@ main,footer{position:relative;z-index:2}
 
 /* Hero */
 .hero{position:relative;height:calc(var(--vh,1vh)*520)}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--canvas)}
+.stage{position:sticky;top:0;height:100vh;height:calc(var(--vh,1vh)*100);overflow:hidden;background:var(--canvas)}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s var(--ease-out);transform:translateZ(0)}
 .stage.video-ready video{opacity:1}
 .stage.video-failed video{display:none}
@@ -184,7 +176,8 @@ main,footer{position:relative;z-index:2}
 .band .btn,.band .store{text-shadow:none;pointer-events:auto}
 .band h1,.band .h{font-family:var(--display);font-weight:600;line-height:1.06;letter-spacing:-.01em}
 .band .s{color:var(--text);opacity:.9;font-size:clamp(16px,1.35vw,19px);margin-top:16px;max-width:54ch}
-.b1{left:50%;top:24%;transform:translateX(-50%);text-align:center;width:min(90vw,760px)}
+.b1{left:50%;top:24%;transform:translateX(-50%);text-align:center;width:min(90vw,760px);opacity:1}
+.b1 .s{margin-left:auto;margin-right:auto;opacity:calc(.35 + .65*var(--k,0))}
 .b1 .kick{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
 .b1 h1{font-size:clamp(38px,6vw,80px);position:relative}
 .b1 .soft,.b1 .sharp{display:block}
@@ -204,10 +197,10 @@ main,footer{position:relative;z-index:2}
 .rise .w{--kc:clamp(0,(var(--k,0) - var(--th,0))*3,1);opacity:var(--kc);transform:translateY(calc((1 - var(--kc))*22px))}
 .ring{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:34px;height:34px;color:var(--accent);opacity:.9;transition:opacity .5s}
 .ring circle{transition:stroke-dashoffset .2s linear}
-.stage.video-ready .ring{opacity:0}
+.ring{display:none}
 .cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2);opacity:0;transition:opacity .8s}
 .cue svg{width:18px;height:18px;animation:bob 2.6s var(--ease-io) -1s infinite}
-.stage.video-ready .cue,.stage.video-failed .cue{opacity:1}
+.cue{opacity:1}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 .hero-static{display:none}
 @media (max-height:560px){.cue,.ring{display:none}}
@@ -327,6 +320,7 @@ main,footer{position:relative;z-index:2}
 .demo{margin-top:0;background:rgba(18,15,13,.86);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:8px 8px 14px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .demo .dh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-2)}
 .row{display:grid;grid-template-columns:140px 1fr 64px;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;transition:background .3s}
+@media (max-width:480px){.row{grid-template-columns:1fr 64px;grid-template-areas:"l o" "i i";row-gap:8px}.row label{grid-area:l}.row input{grid-area:i;width:100%}.row output{grid-area:o}}
 .row:hover{background:rgba(255,255,255,.04)}
 .row label{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:var(--text)}
 .row label img{width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
@@ -353,6 +347,11 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid #1A1
 .bleed .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,10,9,.9) 0%,rgba(12,10,9,.7) 45%,rgba(12,10,9,.22) 100%)}
 .bleed .wrap{position:relative}
 .bleed .text{max-width:48ch}
+.shots{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:28px 24px 8px;scroll-padding:0 24px;scrollbar-width:none;position:relative;z-index:2}
+.shots::-webkit-scrollbar{display:none}
+.shots img{flex:0 0 auto;width:min(62vw,300px);height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:20px;border:1px solid var(--line-strong);background:var(--panel);scroll-snap-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.shots:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media (min-width:1000px){.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;overflow:visible;max-width:var(--maxw);margin:0 auto;padding:36px 24px 0}.shots img{width:100%}}
 .mini{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;max-width:50ch}
 .mini li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5;color:var(--text)}
 .mini li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto;margin-top:8px}
@@ -422,10 +421,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid #1A1
 .proof .ico{position:absolute;left:-26px;top:-14px;width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(212,175,55,.22)) drop-shadow(0 10px 16px rgba(0,0,0,.55));transform:rotate(-6deg)}
 .proof h3{font-family:var(--body);font-weight:600;font-size:17px;line-height:1.35}
 .proof p{color:var(--text-2);font-size:15px;margin-top:6px}
-.nums{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:48px;padding-top:32px;border-top:1px dashed var(--line)}
-.num{display:flex;flex-direction:column;gap:4px;min-width:120px}
-.num b{font-family:var(--mono);font-weight:500;font-size:34px;line-height:1;color:var(--text);letter-spacing:-.02em}
-.num span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2)}
 @media (max-width:900px){.proofs{grid-template-columns:1fr}}
 
 /* S10 pricing */
@@ -494,30 +489,16 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border:3px solid #1A1
 .download .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
 .download .small{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);margin-top:18px}
 .download{padding:clamp(120px,16vw,220px) 0}
-.mail{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-.mail input{flex:0 1 320px;min-width:200px;height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(14,12,10,.86);color:var(--text);padding:0 18px;font:500 15px var(--body);text-shadow:none}
-.mail input::placeholder{color:var(--text-2)}
-.mail input:focus{border-color:var(--accent);outline:none}
-.mail .btn{min-height:48px}
-.mailnote{flex-basis:100%;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--text-2);margin-top:8px;text-shadow:none}
-.mailnote.ok{color:var(--accent)}
-.mailnote.err{color:var(--amber)}
-
-/* Footer */
-.toast{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(6,4,3,.55);opacity:0;pointer-events:none;transition:opacity .35s}
-.toast.on{opacity:1;pointer-events:auto}
-.toast-card{display:flex;gap:16px;align-items:center;max-width:420px;padding:22px 24px;border-radius:20px;background:var(--panel-2);border:1px solid rgba(212,175,55,.55);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(12px) scale(.98);transition:transform .45s var(--ease-out)}
-.toast.on .toast-card{transform:none}
-.toast-card img{width:56px;height:56px;flex:0 0 auto;filter:drop-shadow(0 0 14px rgba(212,175,55,.35))}
-.toast-card b{display:block;font-family:var(--display);font-weight:600;font-size:26px;line-height:1.1}
-.toast-card p{color:var(--text-2);font-size:15px;margin-top:4px}
 .dockbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,10,9,.94);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .45s var(--ease-out)}
 .dockbar.on{transform:none}
 .dockbar.on.near-end{transform:translateY(110%)}
 .dockbar .store{flex:1;justify-content:center;min-height:46px;padding:6px 12px 6px 10px}
 .dockbar .store b{font-size:15px}
 .dockbar .store small{font-size:10px}
-@media (max-width:720px) and (pointer:coarse){.dockbar{display:flex}}
+@media (max-width:720px){.b4 .small,.hero-static .small,.step .lab,.step .n,.chip .ct,.hint,.shelfcard .sl,.pitem .tag,.shelf .sl,.note,.seg button,.ynote,.download .small,.cue,.demo .dh,.plan .more{font-size:12px}.phone .lab,.sh .lbl{font-size:11px}.store small,.dockbar .store small{font-size:11px}.lang button{padding:10px 12px}.seg button{min-height:40px}footer nav a{display:inline-block;padding:8px 0}}
+@media (max-width:720px) and (pointer:coarse){.dockbar{display:flex}.cue{bottom:calc(88px + env(safe-area-inset-bottom))}.b4 .ctas{display:none}}
+/* the phone's own store goes first */
+.os-android .store[data-store="android"],.os-ios .store[data-store="ios"]{order:-1}
 footer{border-top:1px solid var(--line);padding:26px 0 30px;color:var(--text-2);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;white-space:nowrap}
 footer .shelf{flex:0 0 100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:14px clamp(2px,.5vw,6px);padding:38px 0 16px;margin-bottom:10px;border-bottom:1px solid rgba(212,175,55,.28);position:relative;white-space:normal}
@@ -569,7 +550,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo" href="#main" aria-label="KitchenPlus">
-      <img src="/assets/icon.png" alt="" width="32" height="32">
+      <img src="/assets/icon-96.png" alt="" width="32" height="32">
       <span>KitchenPlus</span>
     </a>
     <nav class="nav-links" id="nav-links" aria-label="Разделы">
@@ -589,7 +570,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
-      <a class="btn btn-ghost" href="#download" data-i18n="nav.download">Скачать</a>
+      <a class="btn btn-ghost" href="#download" data-get data-i18n="nav.download">Скачать</a>
       <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -607,6 +588,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 
     <div class="band b1" data-a="0" data-b="0.18" data-first="1" style="--sa:.72">
       <h1><span class="sr" data-i18n="hero.h1">Твой главный помощник на кухне.</span><span class="soft" aria-hidden="true" data-i18n="hero.h1">Твой главный помощник на кухне.</span><span class="sharp" aria-hidden="true" data-i18n="hero.h1">Твой главный помощник на кухне.</span></h1>
+      <p class="s" data-i18n="hero.b1s">Меню для всей семьи, список покупок и продукты дома в одном приложении.</p>
     </div>
 
     <div class="band b2 drift" data-a="0.22" data-b="0.41" data-ramp="0.03" style="--sa:.86">
@@ -623,8 +605,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <p class="h" data-split="hero.b4h" data-seed="37" data-spread=".5">Запланировал. Купил. Приготовил.</p>
       <p class="s" data-i18n="hero.b4s">Меню на любой срок, список покупок и учёт продуктов дома в одном приложении, где всё связано между собой.</p>
       <div class="ctas">
-        <a class="store" data-store="android" href="#download"><img src="/assets/apple.png" alt=""><span><small data-i18n="store.ios">Загрузите в</small><b>App Store</b></span></a>
-        <a class="store" data-store="android" href="#download"><img src="/assets/gplay.png" alt=""><span><small data-i18n="store.android">Доступно в</small><b>Google Play</b></span></a>
+        <a class="store" data-store="ios" href="__STORE_IOS__"><img src="/assets/apple.png" alt=""><span><small data-i18n="store.ios">Загрузите в</small><b>App Store</b></span></a>
+        <a class="store" data-store="android" href="__STORE_ANDROID__"><img src="/assets/gplay.png" alt=""><span><small data-i18n="store.android">Доступно в</small><b>Google Play</b></span></a>
       </div>
       <p class="small" data-i18n="hero.small">Бесплатно навсегда. 14 дней Pro в подарок.</p>
     </div>
@@ -636,8 +618,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <p class="h1" data-i18n="hero.h1">Твой главный помощник на кухне.</p>
       <p class="s" data-i18n="hero.b4s">Меню на любой срок, список покупок и учёт продуктов дома в одном приложении, где всё связано между собой.</p>
       <div class="ctas">
-        <a class="store" data-store="android" href="#download"><img src="/assets/apple.png" alt=""><span><small data-i18n="store.ios">Загрузите в</small><b>App Store</b></span></a>
-        <a class="store" data-store="android" href="#download"><img src="/assets/gplay.png" alt=""><span><small data-i18n="store.android">Доступно в</small><b>Google Play</b></span></a>
+        <a class="store" data-store="ios" href="__STORE_IOS__"><img src="/assets/apple.png" alt=""><span><small data-i18n="store.ios">Загрузите в</small><b>App Store</b></span></a>
+        <a class="store" data-store="android" href="__STORE_ANDROID__"><img src="/assets/gplay.png" alt=""><span><small data-i18n="store.android">Доступно в</small><b>Google Play</b></span></a>
       </div>
       <p class="small" data-i18n="hero.small">Бесплатно навсегда. 14 дней Pro в подарок.</p>
     </div>
@@ -690,6 +672,25 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 
 <hr class="perf">
 
+<!-- S1d LOOK: the real app -->
+<section class="sec reveal" id="look">
+  <div class="wrap">
+    <div class="kicker part" data-i18n="sl.kicker">Как это выглядит</div>
+    <h2 class="part" data-i18n="sl.h2">Так выглядит приложение.</h2>
+    <p class="lead part" style="margin-top:18px" data-i18n="sl.lead">Настоящие экраны, без макетов. Листай вбок.</p>
+  </div>
+  <div class="shots part" role="region" tabindex="0" aria-label="Экраны приложения" data-i18n-aria="sl.aria">
+    <img src="/assets/shots/ru-01-400.jpg" srcset="/assets/shots/ru-01-400.jpg 400w, /assets/shots/ru-01-720.jpg 720w" sizes="(max-width:999px) 62vw, 240px" width="400" height="711" loading="lazy" decoding="async" alt="" data-i18n-alt="sl.a1">
+    <img src="/assets/shots/ru-02-400.jpg" srcset="/assets/shots/ru-02-400.jpg 400w, /assets/shots/ru-02-720.jpg 720w" sizes="(max-width:999px) 62vw, 240px" width="400" height="711" loading="lazy" decoding="async" alt="" data-i18n-alt="sl.a2">
+    <img src="/assets/shots/ru-03-400.jpg" srcset="/assets/shots/ru-03-400.jpg 400w, /assets/shots/ru-03-720.jpg 720w" sizes="(max-width:999px) 62vw, 240px" width="400" height="711" loading="lazy" decoding="async" alt="" data-i18n-alt="sl.a3">
+    <img src="/assets/shots/ru-04-400.jpg" srcset="/assets/shots/ru-04-400.jpg 400w, /assets/shots/ru-04-720.jpg 720w" sizes="(max-width:999px) 62vw, 240px" width="400" height="711" loading="lazy" decoding="async" alt="" data-i18n-alt="sl.a4">
+    <img src="/assets/shots/ru-05-400.jpg" srcset="/assets/shots/ru-05-400.jpg 400w, /assets/shots/ru-05-720.jpg 720w" sizes="(max-width:999px) 62vw, 240px" width="400" height="711" loading="lazy" decoding="async" alt="" data-i18n-alt="sl.a5">
+    <img src="/assets/shots/ru-06-400.jpg" srcset="/assets/shots/ru-06-400.jpg 400w, /assets/shots/ru-06-720.jpg 720w" sizes="(max-width:999px) 62vw, 240px" width="400" height="711" loading="lazy" decoding="async" alt="" data-i18n-alt="sl.a6">
+    <img src="/assets/shots/ru-07-400.jpg" srcset="/assets/shots/ru-07-400.jpg 400w, /assets/shots/ru-07-720.jpg 720w" sizes="(max-width:999px) 62vw, 240px" width="400" height="711" loading="lazy" decoding="async" alt="" data-i18n-alt="sl.a7">
+    <img src="/assets/shots/ru-08-400.jpg" srcset="/assets/shots/ru-08-400.jpg 400w, /assets/shots/ru-08-720.jpg 720w" sizes="(max-width:999px) 62vw, 240px" width="400" height="711" loading="lazy" decoding="async" alt="" data-i18n-alt="sl.a8">
+  </div>
+</section>
+
 <!-- S1c WHO -->
 <section class="sec reveal" id="who">
   <div class="wrap">
@@ -703,28 +704,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   </div>
 </section>
 
-<!-- S1b RECIPES -->
-<section class="sec photo reveal" id="recipes">
-  <div class="bg" aria-hidden="true"><img src="/assets/s1b-recipes.jpg" srcset="/assets/s1b-recipes-800.jpg 800w, /assets/s1b-recipes-1280.jpg 1280w, /assets/s1b-recipes.jpg 1920w" sizes="100vw" alt="" loading="lazy" width="1920" height="1080"></div>
-  <div class="wrap">
-    <div class="cook">
-      <div>
-        <div class="kicker part" data-i18n="sr.kicker">Рецепты</div>
-        <h2 class="part" data-i18n="sr.h2">Все рецепты, которые ты любишь, в одном месте.</h2>
-        <p class="text part" style="margin-top:18px" data-i18n="sr.text">Бабушкина тетрадь, сохранённые видео, рецепт из переписки с подругой: всё это можно добавить в приложение и готовить оттуда. Рецепты складываются в подборки: «Завтраки», «Из бабушкиной книги», «Быстрые ужины». А для вдохновения есть рецепты других пользователей: понравился, поставил в план.</p>
-      </div>
-      <div class="card part shelfcard">
-        <div class="sl" data-i18n="sr.mine">Мои подборки</div>
-        <div class="ritem"><img src="/assets/ic/col-breakfast.png" alt="" width="40" height="40" loading="lazy"><div><div class="pn" data-i18n="sr.r1">Завтраки</div><div class="pd" data-i18n="sr.m1">12 рецептов</div></div></div>
-        <div class="ritem"><img src="/assets/ic/col-book.png" alt="" width="40" height="40" loading="lazy"><div><div class="pn" data-i18n="sr.r2">Из бабушкиной книги</div><div class="pd" data-i18n="sr.m2">8 рецептов</div></div></div>
-        <div class="ritem"><img src="/assets/ic/col-quick.png" alt="" width="40" height="40" loading="lazy"><div><div class="pn" data-i18n="sr.r3">Быстрые ужины</div><div class="pd" data-i18n="sr.m3">15 рецептов</div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<hr class="perf">
-
 <!-- S2 PORTIONS -->
 <section class="sec reveal" id="features" data-print="1">
   <div class="wrap">
@@ -736,9 +715,9 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       </div>
       <div class="demo part" id="portions">
           <div class="dh"><span data-i18n="s2.group">Группа · 3 человека</span><span data-i18n="s2.portions">Порции</span></div>
-          <div class="row"><label for="p1"><img src="/assets/ic/child.png" alt="" width="28" height="28"><span data-i18n="s2.child">Ребёнок</span></label><input type="range" id="p1" min="0.5" max="2" step="0.1" value="0.5"><output for="p1">×0.5</output></div>
-          <div class="row"><label for="p2"><img src="/assets/ic/woman.png" alt="" width="28" height="28"><span data-i18n="s2.mom">Мама</span></label><input type="range" id="p2" min="0.5" max="2" step="0.1" value="1"><output for="p2">×1.0</output></div>
-          <div class="row"><label for="p3"><img src="/assets/ic/man.png" alt="" width="28" height="28"><span data-i18n="s2.dad">Папа</span></label><input type="range" id="p3" min="0.5" max="2" step="0.1" value="1.2"><output for="p3">×1.2</output></div>
+          <div class="row"><label for="p1"><img src="/assets/ic/child.png" alt="" width="28" height="28" loading="lazy"><span data-i18n="s2.child">Ребёнок</span></label><input type="range" id="p1" min="0.3" max="3" step="0.1" value="0.5"><output for="p1">×0,5</output></div>
+          <div class="row"><label for="p2"><img src="/assets/ic/woman.png" alt="" width="28" height="28" loading="lazy"><span data-i18n="s2.mom">Мама</span></label><input type="range" id="p2" min="0.3" max="3" step="0.1" value="1"><output for="p2">×1,0</output></div>
+          <div class="row"><label for="p3"><img src="/assets/ic/man.png" alt="" width="28" height="28" loading="lazy"><span data-i18n="s2.dad">Папа</span></label><input type="range" id="p3" min="0.3" max="3" step="0.1" value="1.2"><output for="p3">×1,2</output></div>
           <div class="line-item"><span class="li"><i></i><span data-i18n="s2.item">Баранина</span></span><span class="q"><b data-per="150">410</b> <span data-i18n="s2.unit">г</span></span></div>
           <div class="line-item"><span class="li"><i></i><span data-i18n="s2.item2">Рис</span></span><span class="q"><b data-per="120">320</b> <span data-i18n="s2.unit">г</span></span></div>
           <div class="line-item"><span class="li"><i></i><span data-i18n="s2.item3">Морковь</span></span><span class="q"><b data-per="100">270</b> <span data-i18n="s2.unit">г</span></span></div>
@@ -748,8 +727,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   </div>
 </section>
 
-<!-- S3 LIST -->
-<section class="sec reveal" data-print="2">
+<!-- S3 LIST + RECEIPT -->
+<section class="sec reveal" id="list" data-print="2">
   <div class="wrap">
     <div class="feat flip">
       <div class="media part">
@@ -760,30 +739,18 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <div class="kicker part" data-i18n="s3.kicker">Список покупок</div>
         <h2 class="part" data-i18n="s3.h2">В магазин без «кажется, что-то забыл».</h2>
         <p class="text part" style="margin-top:18px" data-i18n="s3.text">Список собирается из плана в один тап и уже знает, что лежит дома. В магазине фильтруешь по отделам: «молочное» показывает только молочное. Отмечаешь купленное, добавляешь своё от руки. Список общий на семью: кто зашёл в магазин, тот и видит, что нужно.</p>
-        <div class="chip part" role="note"><img class="d" src="/assets/ic/bulb.png" alt="" width="34" height="34" loading="lazy"><span class="cx"><span class="ct" data-i18n="s3.chipApp">KitchenPlus · сейчас</span><span class="cb" data-i18n="s3.chip">Может, забыли? – Кажется, вы забыли молоко.</span></span></div>
+        <ul class="mini part">
+          <li data-i18n="s4.l1">Сфотографируй чек или наведи камеру на QR-код: купленное из списка отметится само.</li>
+          <li data-i18n="s4.l2">Покупки не из списка: одна галочка, и они на кухне.</li>
+          <li data-i18n="s4.l3">В первый раз спросит, где хранишь хлеб, дальше помнит.</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- S4 RECEIPT (bleed) -->
-<section class="sec bleed reveal" id="scan" data-print="3" style="padding:0">
-  <div class="bg"><img src="/assets/s4-receipt.jpg" srcset="/assets/s4-receipt-800.jpg 800w, /assets/s4-receipt-1280.jpg 1280w, /assets/s4-receipt.jpg 1920w" sizes="100vw" alt="" loading="lazy" width="1920" height="1080"></div>
-  <div class="wrap" style="padding-top:clamp(90px,12vw,170px);padding-bottom:clamp(90px,12vw,170px)">
-    <div class="kicker part" data-i18n="s4.kicker">Сканер чека</div>
-    <h2 class="part" data-i18n="s4.h2">Сфотографируй чек. Остальное само.</h2>
-    <p class="text part" style="margin-top:18px" data-i18n="s4.text">Один снимок кассового чека, и покупки уже на кухне. Приложение узнаёт каждую позицию, сверяет её со списком и отмечает купленное. То, чего в списке не было, тоже распознаётся: отметь галочкой, что положить на кухню, а что было разовой покупкой.</p>
-    <ul class="mini part">
-      <li data-i18n="s4.l1">Купленное из списка отмечается само.</li>
-      <li data-i18n="s4.l2">Позиции не из списка: одна галочка, и они на кухне.</li>
-      <li data-i18n="s4.l3">Раскладывает по местам хранения. В первый раз спросит, где хранишь хлеб, дальше помнит.</li>
-    </ul>
-    <p class="cap part" data-i18n="s4.cap">Твоя кухня, твои правила. Выучил один раз, помнит всегда.</p>
-  </div>
-</section>
-
 <!-- S5 KITCHEN -->
-<section class="sec reveal" data-print="4">
+<section class="sec reveal" id="kitchen" data-print="4">
   <div class="wrap">
     <div class="feat">
       <div class="media part">
@@ -794,26 +761,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <div class="kicker part" data-i18n="s5.kicker">Моя кухня</div>
         <h2 class="part" data-i18n="s5.h2">Знаешь, что дома, не открывая холодильник.</h2>
         <p class="text part" style="margin-top:18px" data-i18n="s5.text">Стоишь в магазине и не помнишь, есть ли дома лук. Открываешь холодильник, а сметана просрочена неделю назад. В KitchenPlus вся кухня перед глазами: холодильник, морозилка, кладовая, балкон, любые места хранения. У каждого продукта срок и партия, и что скоро испортится, видно заранее.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- S5b WHAT IS AT HOME -->
-<section class="sec photo reveal" id="athome">
-  <div class="bg" aria-hidden="true"><img src="/assets/s5b-pantry.jpg" srcset="/assets/s5b-pantry-800.jpg 800w, /assets/s5b-pantry-1280.jpg 1280w, /assets/s5b-pantry.jpg 1920w" sizes="100vw" alt="" loading="lazy" width="1920" height="1080"></div>
-  <div class="wrap">
-    <div class="cook">
-      <div>
-        <div class="kicker part" data-i18n="s5b.kicker">Что есть дома</div>
-        <h2 class="part" data-i18n="s5b.h2">Захотел приготовить, а что есть дома?</h2>
-        <p class="text part" style="margin-top:18px" data-i18n="s5b.text">Не надо бежать к холодильнику и вспоминать. Открой кухню в приложении: у каждого продукта дата, когда его положили, и срок годности. Что лежит дольше, съедается первым. А AI-повар подскажет, что из этого приготовить прямо сейчас.</p>
-      </div>
-      <div class="card part shelfcard">
-        <div class="sl" data-i18n="s5b.shelf">Холодильник · 3 продукта</div>
-        <div class="pitem"><div class="pn" data-i18n="s5b.i1">Сметана, 400 г</div><div class="pd"><span data-i18n="s5b.d1">лежит 4 дня</span><span class="sep">·</span><span data-i18n="s5b.e1">годна ещё 3 дня</span></div><div class="bar"><i style="--w:57%"></i></div></div>
-        <div class="pitem soon"><div class="pn"><span data-i18n="s5b.i2">Куриное филе, 500 г</span><span class="tag" data-i18n="s5b.tag">скоро</span></div><div class="pd"><span data-i18n="s5b.d2">лежит 1 день</span><span class="sep">·</span><span data-i18n="s5b.e2">годно ещё 2 дня</span></div><div class="bar"><i style="--w:34%"></i></div></div>
-        <div class="pitem"><div class="pn" data-i18n="s5b.i3">Молоко, 1 л</div><div class="pd"><span data-i18n="s5b.d3">лежит 2 дня</span><span class="sep">·</span><span data-i18n="s5b.e3">годно ещё 8 дней</span></div><div class="bar"><i style="--w:80%"></i></div></div>
       </div>
     </div>
   </div>
@@ -899,28 +846,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   </div>
 </section>
 
-<!-- S9 WHY -->
-<section class="sec why reveal" id="why" data-print="6">
-  <div class="wrap">
-    <div class="kicker part" data-i18n="s9.kicker">Всё связано</div>
-    <h2 class="part" data-i18n="s9.h2">Ты просто готовишь. Учёт ведётся сам.</h2>
-    <p class="text part" data-i18n="s9.t1">Планировщик меню, список покупок, учёт продуктов, дневник калорий и рецепты обычно живут в пяти приложениях, которые не знают друг о друге. Здесь это одно приложение: список знает про холодильник, холодильник знает про план, план знает, кто у тебя за столом.</p>
-    <div class="proofs part">
-      <div class="proof"><img class="ico" src="/assets/ic/formula.png" alt="" width="64" height="64" loading="lazy"><div><h3 data-i18n="s9.p1h">Считает по формуле.</h3><p data-i18n="s9.p1t">Норма калорий и БЖУ по Миффлину–Сан Жеору: пол, вес, рост, возраст, уровень активности и цель. Поменял цель, норма пересчиталась.</p></div></div>
-      <div class="proof"><img class="ico" src="/assets/ic/plan.png" alt="" width="64" height="64" loading="lazy"><div><h3 data-i18n="s9.p2h">Девять приёмов пищи.</h3><p data-i18n="s9.p2t">Завтрак, второй завтрак, обед, полдник, ужин, перекус, салат, напиток, десерт. Включаешь только те, что нужны тебе, и задаёшь каждому время.</p></div></div>
-      <div class="proof"><img class="ico" src="/assets/ic/cook.png" alt="" width="64" height="64" loading="lazy"><div><h3 data-i18n="s9.p3h">Одно блюдо на несколько дней.</h3><p data-i18n="s9.p3t">Хочешь сварить борщ на всю неделю? Открой рецепт, отметь дни и приёмы: он встанет во все слоты сразу, а ингредиенты попадут в список покупок.</p></div></div>
-    </div>
-    <div class="nums part" id="nums">
-      <div class="num"><b data-to="9">0</b><span data-i18n="s9.n1">приёмов пищи</span></div>
-      <div class="num"><b data-to="31">0</b><span data-i18n="s9.n2">места хранения</span></div>
-      <div class="num"><b data-to="76">0</b><span data-i18n="s9.n3">тегов рецептов</span></div>
-      <div class="num"><b data-to="420" data-suffix="+">0</b><span data-i18n="s9.n4">ингредиентов</span></div>
-      <div class="num"><b data-to="32">0</b><span data-i18n="s9.n5">достижения</span></div>
-      <div class="num"><b data-to="3">0</b><span data-i18n="s9.n6">языка</span></div>
-    </div>
-  </div>
-</section>
-
 <hr class="perf">
 
 <!-- S10 PRICING -->
@@ -946,10 +871,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <button type="button" class="more" aria-expanded="false" aria-controls="feat-free"><span data-i18n="s10.more">Что входит</span><span class="pm" aria-hidden="true"></span></button>
         <div class="feats" id="feat-free">
           <ul>
-          <li data-i18n="s10.free.f1">Список покупок на 7 дней</li><li data-i18n="s10.free.f2">До 10 своих рецептов</li><li data-i18n="s10.free.f3">3 приёма пищи</li><li data-i18n="s10.free.f4">Каталог рецептов</li><li data-i18n="s10.free.f5">Дневник питания и КБЖУ</li>
+          <li data-i18n="s10.free.f1">Список покупок на 7 дней</li><li data-i18n="s10.free.f2">До 10 своих рецептов</li><li data-i18n="s10.free.f3">3 приёма пищи</li><li data-i18n="s10.free.f4">Каталог рецептов</li><li data-i18n="s10.free.f5">Дневник питания и КБЖУ</li><li data-i18n="s10.free.f6">Чек по QR-коду</li>
         </ul>
         </div>
-        <a class="btn btn-ghost" href="#download" data-i18n="s10.free.btn">Скачать бесплатно</a>
+        <a class="btn btn-ghost" href="#download" data-get data-i18n="s10.free.btn">Скачать бесплатно</a>
       </article>
       <article class="plan">
         <img class="pic" src="/assets/ic/pro.png" alt="" width="48" height="48" loading="lazy">
@@ -964,7 +889,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <li data-i18n="s10.pro.f1">Список на 31 день</li><li data-i18n="s10.pro.f2">До 50 своих рецептов</li><li data-i18n="s10.pro.f3">Все 9 приёмов пищи</li><li data-i18n="s10.pro.f4">AI-повар и сканер чеков</li><li data-i18n="s10.pro.f5">Видео к рецептам и комментарии</li><li data-i18n="s10.pro.f6">Вход в группы по приглашению</li>
         </ul>
         </div>
-        <a class="btn btn-ghost" href="#download" data-i18n="s10.pro.btn">14 дней бесплатно</a>
+        <a class="btn btn-ghost" href="#download" data-get data-i18n="s10.pro.btn">14 дней бесплатно</a>
       </article>
       <article class="plan hot">
         <img class="pic" src="/assets/ic/home.png" alt="" width="48" height="48" loading="lazy">
@@ -979,7 +904,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
           <li data-i18n="s10.fam.f1">Всё из Pro для каждого</li><li data-i18n="s10.fam.f2">До 5 человек</li><li data-i18n="s10.fam.f3">До 5 групп: «Дом», «Дача», «Родители»</li><li data-i18n="s10.fam.f4">Общий календарь, список и полки</li><li data-i18n="s10.fam.f5">Порции на каждого</li>
         </ul>
         </div>
-        <a class="btn btn-gold" href="#download" data-i18n="s10.fam.btn">14 дней бесплатно</a>
+        <a class="btn btn-gold" href="#download" data-get data-i18n="s10.fam.btn">14 дней бесплатно</a>
       </article>
       <article class="plan">
         <img class="pic" src="/assets/ic/premium.png" alt="" width="48" height="48" loading="lazy">
@@ -1023,42 +948,34 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <h2 class="part" data-i18n="s12.h2">Начни с ближайшего ужина.</h2>
     <p class="text part" data-i18n="s12.text">Спланируй три дня, собери список, сфотографируй чек: продукты уже на твоей кухне.</p>
     <div class="ctas part">
-      <a class="store" data-store="android" href="#download" id="store-ios"><img src="/assets/apple.png" alt=""><span><small data-i18n="store.ios">Загрузите в</small><b>App Store</b></span></a>
-      <a class="store" data-store="android" href="#download" id="store-android"><img src="/assets/gplay.png" alt=""><span><small data-i18n="store.android">Доступно в</small><b>Google Play</b></span></a>
+      <a class="store" data-store="ios" href="__STORE_IOS__" id="store-ios"><img src="/assets/apple.png" alt=""><span><small data-i18n="store.ios">Загрузите в</small><b>App Store</b></span></a>
+      <a class="store" data-store="android" href="__STORE_ANDROID__" id="store-android"><img src="/assets/gplay.png" alt=""><span><small data-i18n="store.android">Доступно в</small><b>Google Play</b></span></a>
     </div>
-    <form class="mail part" id="mail" action="/api/waitlist" method="post" novalidate>
-      <label class="sr" for="mail-in" data-i18n="s12.mailLabel">Почта</label>
-      <input id="mail-in" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@mail.kz" data-i18n-ph="s12.mailPh">
-      <button class="btn btn-gold" type="submit" data-i18n="s12.mailBtn">Получить ссылку</button>
-      <p class="mailnote" id="mail-note" data-i18n="s12.mailNote">Пришлём ссылку на приложение. Без рассылок.</p>
-    </form>
   </div>
 </section>
 
 </main>
 
-<div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true"><div class="toast-card"><img src="/assets/ic/checked.png" alt="" width="56" height="56"><div><b id="toast-h">Спасибо!</b><p id="toast-t">Готово. Ссылка придёт на почту.</p></div></div></div>
-<div class="dockbar" id="dockbar" aria-hidden="true">
-  <a class="store" href="#download" data-store="ios"><img src="/assets/apple.png" alt=""><span><small data-i18n="store.ios">Загрузите в</small><b>App Store</b></span></a>
-  <a class="store" href="#download" data-store="android"><img src="/assets/gplay.png" alt=""><span><small data-i18n="store.android">Доступно в</small><b>Google Play</b></span></a>
+<div class="dockbar" id="dockbar">
+  <a class="store" href="__STORE_IOS__" data-store="ios"><img src="/assets/apple.png" alt=""><span><small data-i18n="store.ios">Загрузите в</small><b>App Store</b></span></a>
+  <a class="store" href="__STORE_ANDROID__" data-store="android"><img src="/assets/gplay.png" alt=""><span><small data-i18n="store.android">Доступно в</small><b>Google Play</b></span></a>
 </div>
 <footer>
   <div class="wrap">
     <nav class="shelf" id="shelf" aria-label="Разделы" data-i18n-aria="sh.aria">
       <a class="sh" href="#how"><img src="/assets/ic/plan.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="sh.how">Шаги</span></a>
       <a class="sh" href="#who"><img src="/assets/ic/woman.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="sw.kicker">Для кого</span></a>
-      <a class="sh" href="#recipes"><img src="/assets/ic/catalog.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="sr.kicker">Рецепты</span></a>
+      <a class="sh" href="#look"><img src="/assets/ic/catalog.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="sl.kicker">Как это выглядит</span></a>
       <a class="sh" href="#features"><img src="/assets/ic/child.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="s2.kicker">Порции</span></a>
-      <a class="sh" href="#scan"><img src="/assets/ic/receipt.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="s4.kicker">Сканер чека</span></a>
-      <a class="sh" href="#athome"><img src="/assets/ic/home.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="s5b.kicker">Что есть дома</span></a>
+      <a class="sh" href="#list"><img src="/assets/ic/receipt.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="s3.kicker">Список покупок</span></a>
+      <a class="sh" href="#kitchen"><img src="/assets/ic/home.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="s5.kicker">Моя кухня</span></a>
       <a class="sh" href="#cook"><img src="/assets/ic/cook.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="s6.kicker">Списание</span></a>
       <a class="sh" href="#pro"><img src="/assets/ic/chef.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="nav.pro">Специалистам</span></a>
-      <a class="sh" href="#why"><img src="/assets/ic/formula.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="s9.kicker">Всё связано</span></a>
       <a class="sh" href="#pricing"><img src="/assets/ic/pro.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="nav.pricing">Тарифы</span></a>
       <a class="sh" href="#faq"><img src="/assets/ic/checked.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="s11.kicker">Вопросы</span></a>
       <a class="sh" href="#download"><img src="/assets/ic/free.png" alt="" width="52" height="52" loading="lazy"><span class="lbl" data-i18n="nav.download">Скачать</span></a>
     </nav>
-    <div class="brand"><img src="/assets/icon.png" alt="" width="26" height="26"><span>KitchenPlus</span></div>
+    <div class="brand"><img src="/assets/icon-96.png" alt="" width="26" height="26" loading="lazy"><span>KitchenPlus</span></div>
     <span class="copy">© 2026</span>
     <nav aria-label="Документы"><a href="https://kitchenplus.kz/legal/privacy-policy-ru.html" data-i18n="footer.privacy">Политика конфиденциальности</a><a href="https://kitchenplus.kz/legal/terms-of-service-ru.html" data-i18n="footer.terms">Условия</a><a href="mailto:admin@kitchenplus.kz">admin@kitchenplus.kz</a></nav>
     <div class="lang" role="group" aria-label="Язык" data-i18n-aria="nav.lang">
@@ -1078,12 +995,13 @@ const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
 const smoothstep=(p,e0,e1)=>{const t=clamp((p-e0)/(e1-e0),0,1);return t*t*(3-2*t)};
 function rng(seed){let s=seed>>>0;return()=>(s=(s*1664525+1013904223)>>>0)/4294967296}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const OS=window.KP_OS||'';
 
 /* ---------- i18n ---------- */
 const I18N=window.KP_I18N||{ru:{}};
 let LANG='ru';
-/* Default language follows the browser: Kazakh browsers get Kazakh, Russian browsers get Russian, everyone else gets English. A choice made on the page wins and is remembered. */
-try{const qp=new URLSearchParams(location.search).get('lang');const st=localStorage.getItem('kp-lang');const pm=(document.querySelector('meta[name="kp-lang"]')||{}).content;if(qp&&I18N[qp])LANG=qp;else if(st&&I18N[st])LANG=st;else if(pm&&I18N[pm])LANG=pm;else{const langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(l=>String(l).toLowerCase());const hit=langs.find(l=>l.startsWith('kk')||l.startsWith('ru'));LANG=hit?(hit.startsWith('kk')?'kk':'ru'):'en'}}catch(e){}
+/* Language: ?lang= first, then the page's own address (/kk/, /en/ carry kp-lang), then a choice remembered on this device, then the browser. A link to /kk/ always opens Kazakh. */
+try{const qp=new URLSearchParams(location.search).get('lang');const st=localStorage.getItem('kp-lang');const pm=(document.querySelector('meta[name="kp-lang"]')||{}).content;if(qp&&I18N[qp])LANG=qp;else if(pm&&I18N[pm])LANG=pm;else if(st&&I18N[st])LANG=st;else{const langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(l=>String(l).toLowerCase());const hit=langs.find(l=>l.startsWith('kk')||l.startsWith('ru'));LANG=hit?(hit.startsWith('kk')?'kk':'ru'):'en'}}catch(e){}
 const t=k=>(I18N[LANG]&&I18N[LANG][k])||(I18N.ru&&I18N.ru[k])||'';
 function applyLang(lang){
   LANG=I18N[lang]?lang:'ru';
@@ -1103,6 +1021,8 @@ function applyLang(lang){
   $$('[data-i18n]').forEach(el=>{const v=t(el.dataset.i18n);if(v)el.textContent=v});
   $$('[data-i18n-aria]').forEach(el=>{const v=t(el.dataset.i18nAria);if(v)el.setAttribute('aria-label',v)});
   $$('[data-i18n-ph]').forEach(el=>{const v=t(el.dataset.i18nPh);if(v)el.placeholder=v});
+  $$('[data-i18n-alt]').forEach(el=>{const v=t(el.dataset.i18nAlt);if(v)el.alt=v});
+  $$('.shots img').forEach(el=>{const sw=s=>s.replace(/\/shots\/(ru|kk|en)-(\d\d)-(\d+)\.jpg(\?v=\w+)?/g,(m,l,n,w)=>`/shots/${LANG}-${n}-${w}.jpg`);const s=el.getAttribute('src');if(!s.includes('/shots/'+LANG+'-')){el.srcset=sw(el.getAttribute('srcset'));el.src=sw(s)}});
   /* app screenshots follow the page language */
   $$('img[data-shot]').forEach(el=>{const src='/assets/screens/'+el.dataset.shot+'-'+LANG+'.jpg';if(!el.getAttribute('src').startsWith(src))el.src=src});
   $$('[data-split]').forEach(splitEl);
@@ -1141,7 +1061,7 @@ $$('.reveal').forEach(el=>revealIO.observe(el));
 const hero=$('#hero'), stage=$('#stage'), video=$('#hero-video'), poster=$('#poster'), ring=$('#ring'), cue=$('#cue');
 const MOBILE=matchMedia('(max-width: 720px)').matches;
 const VIDEO_URL=MOBILE?'/assets/hero-scrub-m.mp4':'/assets/hero-scrub.mp4';
-const VIDEO_BYTES=MOBILE?3171788:7092954; /* real byte sizes of the two encodes */
+const VIDEO_BYTES=MOBILE?3080375:6970050; /* real byte sizes of the two encodes */
 const POSTER_URL=MOBILE?'/assets/hero-poster-m.jpg':'/assets/hero-poster.jpg';
 const VIDEO_END=.88; /* video done at 88 percent; then the last caption dwells, flies up (EXIT) and the frame darkens (DARK) into the next section */
 const EXIT=[.9,.975],DARK=[.92,1];let darkV=-1; /* the video reaches its last frame at 90 percent of the hero scroll; the rest is a calm dwell on the set table */
@@ -1300,7 +1220,7 @@ function loopState(){
 /* ---------- Portions demo ---------- */
 const pInputs=['#p1','#p2','#p3'].map(s=>$(s)), gramEls=$$('#portions b[data-per]');
 function updatePortions(){
-  let sum=0;pInputs.forEach(i=>{const v=+i.value;sum+=v;const o=i.nextElementSibling;const s='×'+v.toFixed(1);if(o.textContent!==s)o.textContent=s;const pct=((v-+i.min)/(+i.max-+i.min)*100).toFixed(1)+'%';if(i.style.getPropertyValue('--v')!==pct)i.style.setProperty('--v',pct)});
+  let sum=0;pInputs.forEach(i=>{const v=+i.value;sum+=v;const o=i.nextElementSibling;const s='×'+(LANG==='en'?v.toFixed(1):v.toFixed(1).replace('.',','));if(o.textContent!==s)o.textContent=s;const pct=((v-+i.min)/(+i.max-+i.min)*100).toFixed(1)+'%';if(i.style.getPropertyValue('--v')!==pct)i.style.setProperty('--v',pct)});
   gramEls.forEach(el=>{const g=String(Math.round(+el.dataset.per*sum/10)*10);if(el.textContent!==g)el.textContent=g});
 }
 pInputs.forEach(i=>i.addEventListener('input',updatePortions));
@@ -1331,29 +1251,20 @@ hold.addEventListener('contextmenu',e=>e.preventDefault());
 again.addEventListener('click',()=>{holdDone=false;hp=0;renderHold();hold.disabled=false;holdLabel.textContent=t('s6.btn');report.classList.remove('on');again.classList.remove('on');hold.focus()});
 renderHold();
 
-/* ---------- Counters ---------- */
-const nums=$$('#nums b[data-to]');
-function runCounter(el){const to=+el.dataset.to,suf=el.dataset.suffix||'',start=performance.now(),dur=1400;let lastTxt='',lastAt=0;
-  function step(now){const x=clamp((now-start)/dur,0,1),e=1-Math.pow(1-x,3),v=Math.round(to*e),txt=v+suf;
-    if(x>=1||now-lastAt>90){if(txt!==lastTxt){lastTxt=txt;el.textContent=txt}lastAt=now}
-    if(x<1)requestAnimationFrame(step)}
-  if(RM.matches){el.textContent=to+suf;return}requestAnimationFrame(step)}
-const numIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){runCounter(e.target);numIO.unobserve(e.target)}})},{threshold:.6});
-nums.forEach(n=>numIO.observe(n));
 
 /* ---------- Pricing by region (timezone based, no server, manual override) ---------- */
 /* Store prices set by hand in App Store Connect and Google Play: tenge for Kazakhstan, dollars elsewhere. Keep in sync with the store: the store charges, the site only shows. */
-const PRICING={pro:{KZT:1290,USD:4.99},fam:{KZT:2490,USD:9.99},prem:{KZT:9990,USD:39.99}};
-const YEAR_OFF=.2;
+/* Month and year, exactly as in App Store Connect and Google Play (docs/APPLE_DAY.md in the app repo). The store charges, the site only shows. */
+const PRICING={pro:{KZT:1290,USD:4.99,KZTy:12390,USDy:47.99},fam:{KZT:2490,USD:9.99,KZTy:23900,USDy:94.99},prem:{KZT:9990,USD:39.99,KZTy:95990,USDy:384.99}};
 /* Currency follows the site language: Russian and Kazakh show tenge, English shows dollars. No currency switch on purpose. */
 const CUR_BY_LANG={ru:'KZT',kk:'KZT',en:'USD'};
 let CUR='KZT',PERIOD='month';
 function fmtPrice(v,cur){if(cur==='USD')return '$'+v.toFixed(2);return new Intl.NumberFormat('ru-RU').format(Math.round(v))+'\u00a0₸'}
-function priceFor(tier){const m=PRICING[tier][CUR];if(PERIOD==='month')return m;const y=m*12*(1-YEAR_OFF);return CUR==='USD'?Math.round(y*100)/100:Math.round(y/10)*10}
+function priceFor(tier){return PRICING[tier][PERIOD==='month'?CUR:CUR+'y']}
 function renderPrices(){
   $$('[data-price]').forEach(el=>{const tier=el.dataset.price;const txt=tier==='free'?(CUR==='USD'?'$0':fmtPrice(0,CUR)):fmtPrice(priceFor(tier),CUR);if(el.textContent!==txt)el.textContent=txt});
   $$('[data-save]').forEach(el=>{const tier=el.dataset.save;if(!PRICING[tier]||PERIOD!=='year'){el.innerHTML='';return}
-    const m=PRICING[tier][CUR],full=m*12,y=CUR==='USD'?Math.round(full*.8*100)/100:Math.round(full*.8/10)*10,pm=y/12;
+    const m=PRICING[tier][CUR],y=PRICING[tier][CUR+'y'],pm=y/12;
     const f=v=>fmtPrice(v,CUR);
     el.innerHTML=String(t('s10.saveYear')).replace(/</g,'&lt;').replace('{full}','<s>'+f(m)+'</s>').replace('{m}','<b>'+f(CUR==='USD'?Math.round(pm*100)/100:Math.round(pm))+'</b>')});
   const key=PERIOD==='year'?'s10.perYear':'s10.perMonth';
@@ -1400,9 +1311,11 @@ if(shelf)shelf.addEventListener('click',e=>{const a=e.target.closest('a.sh');if(
 
 /* ---------- Analytics hooks: events reach Yandex Metrika and GA4 when their counters are on the page; nothing is loaded here ---------- */
 const track=(name,params)=>{try{const q=params||{};if(window.ym&&window.KP_YM)ym(window.KP_YM,'reachGoal',name,q);if(window.gtag)gtag('event',name,q);if(Array.isArray(window.dataLayer))dataLayer.push(Object.assign({event:name},q))}catch(e){}};
-/* Store links live here. Replace the two values when the app is listed; every store button on the page follows. */
-const STORE={ios:'#download',android:'#download'};
-$$('a[data-store]').forEach(a=>{a.href=STORE[a.dataset.store]||'#download';a.addEventListener('click',()=>track('store_click',{store:a.dataset.store,place:a.closest('#dockbar')?'dock':a.closest('.hero')?'hero':'download'}))});
+/* Store links: build.mjs fills both values from one place (STORE_LINKS) into every page. Store buttons carry the link in their href;
+   "Скачать" and the plan buttons go straight to the phone's own store and to the download block on a computer. */
+const STORE={ios:'__STORE_IOS__',android:'__STORE_ANDROID__'};
+$$('a[data-store]').forEach(a=>a.addEventListener('click',()=>track('store_click',{store:a.dataset.store,place:a.closest('#dockbar')?'dock':a.closest('.hero')?'hero':'download'})));
+if(OS)$$('a[data-get]').forEach(a=>{a.href=STORE[OS];a.addEventListener('click',()=>track('store_click',{store:OS,place:a.closest('.plan')?'plan':'nav'}))});
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>track('lang_change',{lang:b.dataset.lang})));
 $$('#period button').forEach(b=>b.addEventListener('click',()=>track('pricing_period',{period:b.dataset.period})));
 moreBtns.forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-expanded')==='true')track('plan_details',{plan:b.getAttribute('aria-controls').replace('feat-','')})}));
@@ -1415,27 +1328,8 @@ if(dock){
   const ends=new Set();
   const endIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)ends.add(e.target);else ends.delete(e.target);dock.classList.toggle('near-end',ends.size>0)})},{threshold:.05});
   [$('#download'),$('footer')].forEach(el=>el&&endIO.observe(el));
-  let dockOn=false;
-  const dockState=()=>{const on=scrollY>hero.offsetHeight-innerHeight*.6;if(on!==dockOn){dockOn=on;dock.classList.toggle('on',on);dock.setAttribute('aria-hidden',String(!on))}};
-  addEventListener('scroll',dockState,{passive:true});dockState();
+  dock.classList.add('on');
 }
-
-/* ---------- Mail: the link by email ---------- */
-const mail=$('#mail'), mailIn=$('#mail-in'), mailNote=$('#mail-note');
-const toast=$('#toast');let toastT=null;
-function hideToast(){toast.classList.remove('on');toast.setAttribute('aria-hidden','true');clearTimeout(toastT)}
-function showToast(){$('#toast-h').textContent=t('s12.toastH');$('#toast-t').textContent=t('s12.mailOk');toast.setAttribute('aria-hidden','false');toast.classList.add('on');clearTimeout(toastT);toastT=setTimeout(hideToast,6000)}
-toast.addEventListener('click',hideToast);
-if(mail){mail.addEventListener('submit',async e=>{
-  e.preventDefault();const v=mailIn.value.trim();
-  if(!v){mailNote.textContent=t('s12.mailEmpty');mailNote.className='mailnote err';mailIn.focus();return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){mailNote.textContent=t('s12.mailBad');mailNote.className='mailnote err';mailIn.focus();return}
-  const btn=mail.querySelector('button');btn.disabled=true;
-  try{const r=await fetch('/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,lang:LANG})});if(!r.ok)throw new Error(String(r.status));
-    mailNote.textContent=t('s12.mailOk');mailNote.className='mailnote ok';mailNote.dataset.i18n='s12.mailOk';mailIn.value='';showToast();track('waitlist_submit',{lang:LANG})}
-  catch(err){mailNote.textContent=t('s12.mailErr');mailNote.className='mailnote err'}
-  btn.disabled=false;
-})}
 
 /* ---------- FAQ ---------- */
 $$('#faqlist .qa button').forEach(btn=>{btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',String(open));$('#'+btn.getAttribute('aria-controls')).classList.toggle('open',open);if(open)track('faq_open',{q:btn.getAttribute('aria-controls')})})});
@@ -1444,7 +1338,6 @@ $$('#faqlist .qa button').forEach(btn=>{btn.addEventListener('click',()=>{const 
 function pinToFinalStates(){
   pinned=true;
   loopPath.style.strokeDashoffset=0;stepCards.forEach(c=>c.classList.remove('active'));
-  nums.forEach(el=>{el.textContent=el.dataset.to+(el.dataset.suffix||'')});
   if(!holdDone)finishHold();
   photos.forEach(p=>{p.py=0;p.img.style.setProperty('--py','0px')});
   threadAt(1);

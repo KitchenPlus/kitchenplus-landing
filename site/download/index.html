@@ -38,7 +38,8 @@ p{margin:0 0 22px;color:var(--text-2);text-wrap:pretty}
 .store img{width:26px;height:26px;object-fit:contain}
 .store small{display:block;font-size:11px;color:var(--text-2);line-height:1.1}
 .store b{font-size:16px;font-weight:600;line-height:1.2}
-.soon{margin:14px 0 0;font-size:13px;color:var(--text-2)}
+.stores{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.os-android .store[data-store="android"],.os-ios .store[data-store="ios"]{order:-1}
 .steps{text-align:left;margin:0 0 22px;color:var(--text-2);font-size:15px}
 .steps b{color:var(--text);font-weight:600}
 </style>
@@ -48,22 +49,22 @@ p{margin:0 0 22px;color:var(--text-2);text-wrap:pretty}
   <img class="logo" src="/assets/favicon-192.png" alt="KitchenPlus">
   <h1 id="t-title">Скачайте KitchenPlus</h1>
   <p id="t-text">Меню на неделю для всей семьи, а список покупок соберётся сам.</p>
-  <a class="store" href="https://play.google.com/store/apps/details?id=com.stolerdv.kitchenplus"><img src="/assets/gplay.png" alt=""><span><small id="t-avail">Доступно в</small><b>Google Play</b></span></a>
-  <p class="soon" id="t-soon">Версия для iPhone скоро появится.</p>
+  <div class="stores"><a class="store" data-store="ios" href="__STORE_IOS__"><img src="/assets/apple.png" alt=""><span><small id="t-ios">Загрузите в</small><b>App Store</b></span></a><a class="store" data-store="android" href="__STORE_ANDROID__"><img src="/assets/gplay.png" alt=""><span><small id="t-avail">Доступно в</small><b>Google Play</b></span></a></div>
   <div class="sep"></div>
   <p class="small" id="t-invited">Вас пригласили в группу?</p>
   <p class="steps" id="t-steps">При первом входе нажмите <b>«У меня есть код приглашения»</b> и введите код из сообщения. Если приложение уже настроено: <b>«Мои группы»</b> → <b>«Войти по коду»</b>.</p>
 </main>
 <script>
+(function(){var u=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/i.test(u);if(ios||and)document.documentElement.classList.add(ios?'os-ios':'os-android')})();
 (function(){
   // Надписи кнопок в кавычках — дословно как в приложении (ARB: fsJoinExisting, mfTitle, mfJoinByCode),
   // иначе человек не найдёт их на экране.
   var T={
-    ru:{title:'Скачайте KitchenPlus',text:'Меню на неделю для всей семьи, а список покупок соберётся сам.',avail:'Доступно в',soon:'Версия для iPhone скоро появится.',invited:'Вас пригласили в группу?',
+    ru:{title:'Скачайте KitchenPlus',text:'Меню на неделю для всей семьи, а список покупок соберётся сам.',avail:'Доступно в',ios:'Загрузите в',invited:'Вас пригласили в группу?',
         steps:['При первом входе нажмите ','«У меня есть код приглашения»',' и введите код из сообщения. Если приложение уже настроено: ','«Мои группы»',' → ','«Войти по коду»','.']},
-    kk:{title:'KitchenPlus жүктеп алыңыз',text:'Бүкіл отбасыға арналған апталық мәзір, ал сатып алу тізімі өзі жиналады.',avail:'қолжетімді',soon:'iPhone нұсқасы жақында шығады.',invited:'Сізді топқа шақырды ма?',
+    kk:{title:'KitchenPlus жүктеп алыңыз',text:'Бүкіл отбасыға арналған апталық мәзір, ал сатып алу тізімі өзі жиналады.',avail:'қолжетімді',ios:'Жүктеп алу',invited:'Сізді топқа шақырды ма?',
         steps:['Алғаш кіргенде ','«Менде шақыру коды бар»',' батырмасын басып, хабарламадағы кодты енгізіңіз. Қосымша бапталып қойған болса: ','«Менің топтарым»',' → ','«Код арқылы кіру»','.']},
-    en:{title:'Get KitchenPlus',text:'A weekly menu for the whole family, and the shopping list builds itself.',avail:'Get it on',soon:'The iPhone version is coming soon.',invited:'Invited to a group?',
+    en:{title:'Get KitchenPlus',text:'A weekly menu for the whole family, and the shopping list builds itself.',avail:'Get it on',ios:'Download on the',invited:'Invited to a group?',
         steps:['On first sign-in, tap ','\u201cI have an invite code\u201d',' and enter the code from the message. Already set up: ','\u201cMy Groups\u201d',' \u2192 ','\u201cJoin by Code\u201d','.']}
   };
   var qs=new URLSearchParams(location.search);
@@ -75,7 +76,7 @@ p{margin:0 0 22px;color:var(--text-2);text-wrap:pretty}
   document.getElementById('t-title').textContent=t.title;
   document.getElementById('t-text').textContent=t.text;
   document.getElementById('t-avail').textContent=t.avail;
-  document.getElementById('t-soon').textContent=t.soon;
+  document.getElementById('t-ios').textContent=t.ios;
   document.getElementById('t-invited').textContent=t.invited;
   // Чётные куски — обычный текст, нечётные — названия кнопок жирным.
   var steps=document.getElementById('t-steps');

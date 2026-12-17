@@ -51,7 +51,7 @@ strong{color:#F6F1E8}
 <div class="container">
 
 <h1>Privacy Policy</h1>
-<p class="date">Effective date: March 4, 2026 &nbsp;|&nbsp; Last updated: December 5, 2026</p>
+<p class="date">Effective date: March 4, 2026 &nbsp;|&nbsp; Last updated: December 17, 2026</p>
 
 <p>TOO KitchenPlus ("KitchenPlus", "we", "us", or "our") operates the KitchenPlus mobile application (the "App"). This Privacy Policy explains how we collect, use, store, and protect your personal data when you use the App.</p>
 
@@ -73,6 +73,7 @@ strong{color:#F6F1E8}
     <li><strong>Ingredient requests:</strong> names and descriptions of ingredients you suggest adding to our catalog.</li>
     <li><strong>Receipt images:</strong> photos of grocery receipts you upload for AI-powered item recognition.</li>
     <li><strong>Food diary:</strong> what and when you ate, calories and macronutrients, and optionally a photo of the meal for automatic estimation.</li>
+    <li><strong>Allergies and food restrictions:</strong> "allergy" and "doesn't eat" marks on a product or an allergen group (milk, eggs, tree nuts, peanuts, fish, shellfish, gluten, soy, sesame) — your own and those of family members without their own account, including children. The marks are stored on our server. We use them to keep dishes with an allergen out of recipe suggestions, to show on a recipe and in the plan whom a dish does not suit, and so that the AI assistant does not suggest such dishes. Family members with their own sign-in can see the marks; your own marks are visible in every family you belong to. Only you can change your own marks; marks of family members without an account are changed by the family owner. A specialist you have given access to your plan sees notes based only on your own marks, in your plan and when adding a dish to it; your relatives' marks are not shown to them. Only the list of products and groups is sent to Google Gemini, without names and without saying whose mark it is (see section 4). You can remove a mark at any time. When you delete your account, your own marks are deleted; family members' marks stay with the family if it passes to another member, and are deleted with it if you were its only member.</li>
     <li><strong>Questions to the AI assistant:</strong> the text of questions you ask the kitchen assistant.</li>
 </ul>
 
@@ -120,14 +121,13 @@ strong{color:#F6F1E8}
     </thead>
     <tbody>
         <tr><td>Neon (PostgreSQL)</td><td>Database storage</td><td>All account and content data</td><td>US/EU</td></tr>
-        <tr><td>Upstash (Redis)</td><td>Caching and rate limiting</td><td>Session tokens</td><td>US/EU</td></tr>
         <tr><td>Cloudflare R2</td><td>Photo/image storage</td><td>Uploaded images</td><td>Global CDN</td></tr>
         <tr><td>Cloudflare Stream</td><td>Video processing and streaming</td><td>Uploaded videos</td><td>Global CDN</td></tr>
         <tr><td>Google Gemini API</td><td>AI features (receipt parsing, meal photo estimation, kitchen assistant, recommendations, translations)</td><td>Receipt and meal photos, questions to the assistant, recipe text, kitchen products, family context (no personal identifiers)</td><td>US</td></tr>
         <tr><td>RevenueCat</td><td>Subscription management</td><td>User ID, purchase receipts, subscription status</td><td>US</td></tr>
         <tr><td>Resend</td><td>Transactional email delivery</td><td>Email address, email content</td><td>US</td></tr>
         <tr><td>Apple App Store / Google Play</td><td>Payment processing</td><td>Purchase receipts, transaction IDs</td><td>US</td></tr>
-        <tr><td>Railway</td><td>Application hosting</td><td>Application logs</td><td>US</td></tr>
+        <tr><td>Railway</td><td>Application hosting and Redis (caching and rate limiting)</td><td>Application logs, temporary data in Redis (verification codes, request counters, share links)</td><td>US</td></tr>
         <tr><td>Google Firebase (Cloud Messaging, Crashlytics)</td><td>Push notifications and crash reports</td><td>Device token, technical crash details</td><td>US</td></tr>
     </tbody>
 </table></div>
@@ -137,7 +137,7 @@ strong{color:#F6F1E8}
 <h2>4. AI Data Processing</h2>
 
 <div class="highlight">
-    <p>When you use AI-powered features (receipt scanning, meal photo estimation in the food diary, recipe suggestions, menu planning, kitchen assistant), relevant data is sent to Google Gemini API for processing. This includes receipt and meal photos, your questions to the assistant, recipe text, family context (member count, portion sizes), and kitchen inventory — but <strong>never</strong> your email, name, or other personal identifiers.</p>
+    <p>When you use AI-powered features (receipt scanning, meal photo estimation in the food diary, recipe suggestions, menu planning, kitchen assistant), relevant data is sent to Google Gemini API for processing. This includes receipt and meal photos, your questions to the assistant, recipe text, family context (member count, portion sizes and, for the kitchen assistant, the list of allergies and foods the family doesn't eat, without names), and kitchen inventory — but <strong>never</strong> your email, name, or other personal identifiers.</p>
     <p>Before you use an AI feature for the first time, the App asks for your permission to send this data to Google Gemini. You can withdraw it at any time in your profile ("AI assistant"). Without permission, AI features are unavailable; the rest of the App works as usual.</p>
     <p>AI requests are processed in real time and are not stored by us after the response is returned. Google's data processing policies apply to data sent to their API.</p>
 </div>
@@ -163,7 +163,7 @@ strong{color:#F6F1E8}
     <li><strong>Receipt images sent to AI:</strong> not stored after processing.</li>
 </ul>
 
-<p>When you delete your account, all associated data is permanently removed from our systems, including family data, recipes, ratings, comments, and media files. Step-by-step instructions and the list of what is deleted: <a href="https://kitchenplus.kz/legal/delete-account.html">kitchenplus.kz/legal/delete-account.html</a>.</p>
+<p>When you delete your account, all associated data is permanently removed from our systems, including recipes, ratings, comments, and media files. If a family you own has other members, it is handed over to one of them; if you were the only member, it is deleted together with its family data. Step-by-step instructions and the list of what is deleted: <a href="https://kitchenplus.kz/legal/delete-account.html">kitchenplus.kz/legal/delete-account.html</a>.</p>
 
 <h2>7. Your Rights</h2>
 

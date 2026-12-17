@@ -34,6 +34,15 @@
      and 1vh changes with it: the 460vh hero then grows or shrinks and everything below jumps. On touch screens --vh is taken once
      and renewed only when the width changes (rotation). -->
 <script>(function(){var d=document.documentElement,c=matchMedia('(pointer:coarse)'),w=-1;function s(){if(c.matches&&innerWidth===w)return;w=innerWidth;d.style.setProperty('--vh',innerHeight/100+'px')}s();addEventListener('resize',s)})();</script>
+<!-- Preloader switch. The first screen waits for the plov video (see "Preloader" in the page script), so the scroll story never starts on an empty
+     table. Only with JS, only with the scroll-video hero (same gates as GATES in the page script), only when the page opens at the top, never on
+     Back. A returning visitor (video already fetched once) gets the quick mode: if the video is cached the page simply fades in.
+     The timer below is the safety net: whatever happens to the page script, the screen opens and scrolls after 7 seconds. -->
+<script>(function(){try{var d=document.documentElement,h=location.hash,n=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+if(matchMedia('(orientation: landscape) and (pointer: coarse) and (max-height: 560px),(prefers-reduced-motion: reduce)').matches||(h&&h!=='#main'&&h!=='#hero')||n.type==='back_forward')return;
+var q=false;try{q=!!localStorage.getItem('kp-hero')}catch(e){}
+d.classList.add('kp-pre','kp-lock');if(q)d.classList.add('kp-pre-quick');window.KP_PRE={t0:performance.now(),quick:q};
+setTimeout(function(){d.classList.remove('kp-pre','kp-lock','kp-pre-out','kp-pre-quick','kp-pre-go')},7000)}catch(e){}})();</script>
 <!-- Yandex.Metrika counter. Goals sent by the page (create them in Metrika as JavaScript events): store_click, lang_change, pricing_period, plan_details, view_pricing, view_download, view_faq, faq_open, demo_cook_done -->
 <script>window.KP_YM=112500260;
 (function(){var u=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/i.test(u);window.KP_OS=ios?'ios':and?'android':'';if(window.KP_OS)document.documentElement.classList.add('os-'+window.KP_OS)})();</script>
@@ -57,6 +66,12 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/cormorant-garamond-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Latin display face: the KitchenPlus wordmark on the preloader and in the nav, and the punctuation of every heading. -->
+<link rel="preload" href="/assets/fonts/cormorant-garamond-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Hero poster (first frame of the video), fetched while the page is still parsing: if the video is slow, the page opens on it.
+     Same split as POSTER_URL in the page script; not on short screens and not with reduced motion, where the hero is a still photo. -->
+<link rel="preload" href="/assets/hero-poster-m.jpg" as="image" media="(max-width: 720px) and (min-height: 561px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
+<link rel="preload" href="/assets/hero-poster.jpg" as="image" media="(min-width: 721px) and (min-height: 561px) and (prefers-reduced-motion: no-preference)" fetchpriority="high">
 <style>
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-600-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F}
 @font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/cormorant-garamond-600-cyrillic.woff2) format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116}
@@ -115,7 +130,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes drift1{to{transform:translate(12vw,10vw)}}
 @keyframes drift2{to{transform:translate(-10vw,-12vw)}}
 @keyframes steam{from{transform:translateY(20%)}to{transform:translateY(-30%)}}
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");background-size:160px 160px}
+:root{--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;background-image:var(--grain);background-size:160px 160px}
 main,footer{position:relative;z-index:2}
 
 /* Nav */
@@ -223,7 +239,36 @@ main,footer{position:relative;z-index:2}
   .thread{left:12px}
 }
 
-/* Static hero gates: keep these strings identical to the JS GATES array. Phones run the scrub with a portrait-cropped encode. */
+/* Preloader. Holds the first screen until the plov video can play. The wordmark comes into focus while a warm band of light
+   (cream, gold, amber) crosses it left to right, like the lamp over the table; the gold hairline under it is the page's thread,
+   filled by the real download. On exit the wordmark goes out of focus while the hero heading comes into it.
+   The page script waits at least until the sweep below has finished (it reads the animation's own clock), at most PRE_CAP. */
+.pre{display:none}
+.kp-pre .pre{--pd:0s;position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--canvas);touch-action:none;transition:opacity .7s var(--ease-out) .1s}
+.kp-lock{overflow:hidden;overscroll-behavior:none;scrollbar-gutter:stable}
+.kp-pre-out .pre{opacity:0;pointer-events:none}
+.pre::before{content:"";position:absolute;left:50%;top:50%;width:min(120vw,960px);height:min(120vw,960px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.11) 0%,rgba(255,140,66,.045) 32%,rgba(12,10,9,0) 64%);opacity:0;animation:pre-show 1.8s var(--ease-out) var(--pd) forwards}
+.pre::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:var(--grain);background-size:160px 160px}
+.pre-mark{--lw:min(44vw,180px);position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:24px;transition:opacity .55s var(--ease-out),filter .55s var(--ease-out),transform .7s var(--ease-out)}
+.kp-pre-out .pre-mark{opacity:0;filter:blur(8px);transform:translateY(-10px)}
+.pre-word{display:block;font-family:var(--display);font-weight:600;font-size:clamp(46px,8vw,86px);line-height:1.1;letter-spacing:.005em;padding:0 .06em;color:var(--text);opacity:0;animation:pre-focus 1s var(--ease-out) var(--pd) forwards}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .pre-word{color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(100deg,#F6F1E8 0%,#F6F1E8 34%,#EBD9A6 40%,#D4AF37 45%,#FF8C42 50%,#D4AF37 55%,#6B5D4F 61%,#3A312A 66%,#3A312A 100%);background-size:300% 100%;background-position:100% 0;animation:pre-focus 1s var(--ease-out) var(--pd) forwards,pre-sweep 1.5s var(--ease-io) calc(var(--pd) + .1s) forwards}
+}
+/* Returning visitor: the wordmark waits half a second (a cached video is ready by then and it never shows) and plays shorter. */
+.kp-pre-quick .pre{--pd:.5s}
+.kp-pre-quick .pre-word{animation-duration:.7s,.9s}
+.pre-line{position:relative;width:var(--lw);height:1px;background:rgba(212,175,55,.16);opacity:0;animation:pre-show .6s var(--ease-out) calc(var(--pd) + .3s) forwards}
+.pre-line::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(212,175,55,.25),var(--accent));transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.pre-line i{position:absolute;left:-3px;top:-3px;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px 3px rgba(212,175,55,.35);transform:translateX(calc(var(--p,0)*var(--lw)))}
+/* The wordmark starts once its typeface is in (or after 1.2 s), so on a slow line it never swaps fonts halfway through the animation. */
+.pre::before,.pre-word,.pre-line{animation-play-state:paused}
+.kp-pre-go .pre::before,.kp-pre-go .pre-word,.kp-pre-go .pre-line{animation-play-state:running}
+@keyframes pre-focus{from{opacity:0;filter:blur(12px);transform:translateY(10px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes pre-sweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes pre-show{to{opacity:1}}
+
+/* Static hero gates: keep these strings identical to the JS GATES array and to the preloader switch in <head>. Phones run the scrub with a portrait-cropped encode. */
 @media (orientation:landscape) and (pointer:coarse) and (max-height:560px),(prefers-reduced-motion:reduce){
   .hero{height:auto}
   .stage{position:relative;height:calc(var(--vh,1svh)*100);min-height:600px;background:url("/assets/hero-static.jpg") center/cover no-repeat var(--canvas)}
@@ -554,6 +599,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 </style>
 </head>
 <body>
+<div class="pre" id="pre" aria-hidden="true"><div class="pre-mark"><span class="pre-word">KitchenPlus</span><span class="pre-line"><i></i></span></div></div>
+<script>(function(){var d=document.documentElement;if(!d.classList.contains('kp-pre'))return;var go=function(){if(d.classList.contains('kp-pre'))d.classList.add('kp-pre-go')};setTimeout(go,1200);try{document.fonts.load('600 1em "Cormorant Garamond"','KitchenPlus').then(go,go)}catch(e){go()}})();</script>
 <a class="skip" href="#main" data-i18n="skip">Перейти к содержимому</a>
 <div class="env" aria-hidden="true"><i class="g1"></i><i class="g2"></i><span class="steam"></span><span class="lamp"></span></div>
 <div class="grain" aria-hidden="true"></div>
@@ -1057,6 +1104,50 @@ document.addEventListener('visibilitychange',()=>document.body.classList.toggle(
 const revealIO=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target;el.classList.add('in');revealIO.unobserve(el);setTimeout(()=>el.classList.add('done'),1500)}})},{rootMargin:'0px 0px -12% 0px',threshold:.08});
 $$('.reveal').forEach(el=>revealIO.observe(el));
 
+/* ---------- Preloader: lifts when the hero video can play, not on a timer ---------- */
+/* The switch in <head> shows it (kp-pre) and locks the scroll (kp-lock). Here it waits for the video. The minimum is the wordmark's own
+   clock (its sweep has finished, counted from when it really appeared, so a late first paint never cuts it short); the cap, PRE_CAP from
+   the moment the switch ran, opens the page on the poster, and the video joins in on the reader's frame when it arrives (showVideo).
+   Quick mode (the video was fetched here before): the wordmark waits --pd before it shows; a cached video is ready by then and the page
+   simply fades in. The hairline shows real bytes, never runs ahead of the wordmark and completes only when the video is ready. */
+const PRE_CAP=4500, PRE_OUT=800;
+const PRE=(()=>{
+  const de=document.documentElement, el=$('#pre'), cfg=window.KP_PRE;
+  const active=!!(el&&cfg&&de.classList.contains('kp-pre'));
+  let ready=false, frac=0, p=0, last=0, out=!active, anim=null;
+  const word=active?el.querySelector('.pre-word'):null;
+  const delay=active?(parseFloat(getComputedStyle(el).getPropertyValue('--pd'))||0)*1000:0;
+  /* -1 while the wordmark is not on screen yet, then 0..1 up to the end of its sweep */
+  function clock(t){
+    if(!anim&&word.getAnimations){const all=word.getAnimations();anim=all.find(a=>a.animationName==='pre-sweep')||all.find(a=>a.animationName==='pre-focus')||null}
+    if(!anim)return t<delay?-1:clamp(t/(delay+1600),0,1);
+    const at=anim.currentTime;
+    return at===null||at<delay?-1:clamp(at/anim.effect.getComputedTiming().endTime,0,1);
+  }
+  function finish(){
+    if(out)return;out=true;
+    el.style.setProperty('--p','1');
+    de.classList.remove('kp-lock');de.classList.add('kp-pre-out');
+    setTimeout(()=>de.classList.remove('kp-pre','kp-pre-out','kp-pre-quick','kp-pre-go'),PRE_OUT);
+    heroIntro();
+  }
+  function loop(now){
+    if(out)return;
+    const t=performance.now()-cfg.t0, c=clock(t);
+    if(ready&&c<0)return finish();
+    /* past the cap, or the browser put the reader back further down the page (reload): open now */
+    if(t>=PRE_CAP||scrollY>innerHeight*.5)return finish();
+    const goal=Math.min(ready?1:frac*.94,Math.max(0,c));
+    const dt=Math.min(100,now-(last||now));last=now;
+    p+=(goal-p)*(1-Math.pow(.8,dt/16.667));
+    if(goal>=1&&p>.985)return finish();
+    el.style.setProperty('--p',p.toFixed(4));
+    requestAnimationFrame(loop);
+  }
+  if(active)requestAnimationFrame(loop);
+  return {active,waiting:()=>!out,progress:f=>{frac=Math.max(frac,f)},ready:()=>{ready=true},finish};
+})();
+
 /* ---------- HERO ---------- */
 const hero=$('#hero'), stage=$('#stage'), video=$('#hero-video'), poster=$('#poster'), ring=$('#ring'), cue=$('#cue');
 const MOBILE=matchMedia('(max-width: 720px)').matches;
@@ -1093,8 +1184,9 @@ function updateCaptions(p){
 }
 /* Scroll sets how far the table should be set; the video plays forward on its own toward that point at natural speed (a little faster when it is far behind), so every dish glides in as filmed instead of stepping frame by frame. Scrolling back seeks. Captions follow the video, so the words arrive with the dishes. */
 let playBlocked=false; /* if the browser refuses play() (Low Power Mode on iPhone), fall back to frame seeking */
+let vReady=false; /* set by showVideo once the video stands on the reader's frame; until then the captions follow the scroll over the poster */
 function driveVideo(p){
-  if(!video.duration||!isFinite(video.duration))return;
+  if(!vReady||!video.duration||!isFinite(video.duration))return;
   const tt=vt(p), ct=video.currentTime, gap=tt-ct;
   if(playBlocked){requestSeek(tt);return}
   if(gap>.05||(!video.paused&&gap>.015)){
@@ -1106,7 +1198,7 @@ function driveVideo(p){
   else if(!video.paused)video.pause();
 }
 function captionProgress(){
-  if(playBlocked||!video.duration||!isFinite(video.duration))return shown;
+  if(!vReady||playBlocked||!video.duration||!isFinite(video.duration))return shown;
   const done=video.currentTime>=video.duration-.06;
   if(done)return shown;
   return Math.min(shown,(video.currentTime/video.duration)*VIDEO_END);
@@ -1123,34 +1215,51 @@ function onScroll(){target=heroProgress();if(rafId===null&&heroOnScreen)rafId=re
 function loadRamp(now){if(!loadStart)loadStart=now;const x=clamp((now-loadStart)/1300,0,1);loadK=x*x*(3-2*x);updateCaptions(shown);if(x<1)requestAnimationFrame(loadRamp)}
 const heroIO=new IntersectionObserver(es=>{es.forEach(e=>{heroOnScreen=e.isIntersecting;if(heroOnScreen&&scrubOn)onScroll()})},{threshold:0});
 heroIO.observe(hero);
+/* The first heading comes into focus once the page is visible: right away, or as the preloader leaves. */
+let introStarted=false;
+function heroIntro(){if(introStarted)return;introStarted=true;requestAnimationFrame(loadRamp)}
 function initHeroOnce(){
   if(inited)return;inited=true;
   poster.style.backgroundImage=`url('${POSTER_URL}')`;
+  /* The preloader waits for this video, so it is fetched now, side by side with the poster (preloaded in <head>). */
+  if(PRE.waiting()){loadHeroBlob('high').catch(failVideo);return}
   let started=false;
-  const start=()=>{if(started)return;started=true;loadHeroBlob().catch(failVideo)};
+  const start=()=>{if(started)return;started=true;loadHeroBlob('low').catch(failVideo)};
   const pi=new Image();pi.onload=start;pi.onerror=start;pi.src=POSTER_URL;
   setTimeout(start,4000);
-  requestAnimationFrame(loadRamp);
+  heroIntro();
 }
-async function loadHeroBlob(){
+async function loadHeroBlob(priority){
   const ctrl=new AbortController();let wd=setTimeout(()=>ctrl.abort(),20000);
-  const res=await fetch(VIDEO_URL,{priority:'low',signal:ctrl.signal});
+  const res=await fetch(VIDEO_URL,{priority,signal:ctrl.signal});
   if(!res.ok||!res.body)throw new Error('video');
   const total=Number(res.headers.get('Content-Length'))||VIDEO_BYTES;
   const reader=res.body.getReader();const chunks=[];let got=0,last=0;
   for(;;){const {done,value}=await reader.read();if(done)break;clearTimeout(wd);wd=setTimeout(()=>ctrl.abort(),20000);chunks.push(value);got+=value.length;
     const frac=Math.min(1,got/total),now=performance.now();
+    PRE.progress(frac);
     if(now-last>100||frac===1){last=now;ring.style.setProperty('--ld',Math.round(126*(1-frac)))}}
   clearTimeout(wd);ring.style.setProperty('--ld',0);
   video.src=URL.createObjectURL(new Blob(chunks,{type:'video/mp4'}));video.load();
-  video.addEventListener('canplay',()=>{video.playbackRate=1;stage.classList.add('video-ready');onScroll()},{once:true});
+  video.addEventListener('canplay',showVideo,{once:true});
   video.addEventListener('ended',()=>{onScroll()});
 }
-function failVideo(){stage.classList.add('video-failed');ring.style.display='none'}
+/* The video appears only on the reader's frame. If it arrives after the reader has scrolled (slow network, the preloader gave up),
+   it jumps straight to the frame for that spot and fades in there, instead of replaying from the first frame and pulling the
+   captions back to race through the whole story. */
+let syncTries=0;
+function showVideo(){
+  const tt=vt(shown);
+  if(Math.abs(video.currentTime-tt)>.12&&syncTries++<8){requestSeek(tt);video.addEventListener('seeked',showVideo,{once:true});return}
+  vReady=true;video.playbackRate=1;stage.classList.add('video-ready');
+  try{localStorage.setItem('kp-hero','1')}catch(e){} /* the video is in the browser cache now: next visit the preloader is quick */
+  PRE.ready();onScroll();
+}
+function failVideo(){stage.classList.add('video-failed');ring.style.display='none';PRE.ready()}
 const GATES=['(orientation: landscape) and (pointer: coarse) and (max-height: 560px)','(prefers-reduced-motion: reduce)'];
 function enableScrub(){if(scrubOn)return;scrubOn=true;initHeroOnce();addEventListener('scroll',onScroll,{passive:true});bands.forEach(b=>{b.op=-1;b.k=-1;b.ks=-1;b.kb=-1});unpinFinalStates();updateCaptions(heroProgress());onScroll()}
 function disableScrub(){if(!scrubOn)return;scrubOn=false;removeEventListener('scroll',onScroll);if(rafId!==null){cancelAnimationFrame(rafId);rafId=null}if(!video.paused)video.pause()}
-function applyHeroMode(){if(GATES.some(q=>matchMedia(q).matches))disableScrub();else enableScrub()}
+function applyHeroMode(){if(GATES.some(q=>matchMedia(q).matches))disableScrub();else enableScrub();if(!scrubOn)PRE.ready()}
 const MQLS=GATES.map(q=>matchMedia(q));MQLS.forEach(m=>m.addEventListener('change',applyHeroMode));
 
 /* ---------- Lamp: a warm light that follows the reader (the signature element) ---------- */
@@ -1347,7 +1456,7 @@ function unpinFinalStates(){
   if(!pinned)return;pinned=false;loopOff=-1;threadT=-1;
   loopState();parallaxState();threadState();
 }
-RM.addEventListener('change',e=>{if(e.matches)pinToFinalStates();else applyHeroMode()});
+RM.addEventListener('change',e=>{if(e.matches){PRE.finish();pinToFinalStates()}else applyHeroMode()});
 
 /* ---------- Global scroll and resize ---------- */
 let sRaf=null;
